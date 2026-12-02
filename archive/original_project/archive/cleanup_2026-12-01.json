@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-01",
+  "purpose": "Light cleanup preserving current entry points and historical work",
+  "moves": [
+    {
+      "from": "download_kit",
+      "to": "data/downloads/transfermarkt_kit"
+    },
+    {
+      "from": "download_kit 2",
+      "to": "data/downloads/transfermarkt_kit_2"
+    },
+    {
+      "from": "transfermarkt_download_kit.zip",
+      "to": "archive/bundles/transfermarkt_download_kit.zip"
+    },
+    {
+      "from": "submission/scouting_project_draft.zip",
+      "to": "archive/bundles/scouting_project_draft.zip"
+    }
+  ],
+  "removed_generated_paths": [
+    ".DS_Store",
+    "analysis/__pycache__",
+    "archive/old_wyscout/.DS_Store",
+    "archive/old_wyscout/data/.DS_Store",
+    "archive/old_wyscout/data/processed/.DS_Store",
+    "panna/__pycache__",
+    "panna/.DS_Store",
+    "tests/__pycache__",
+    "data/.DS_Store",
+    "data/pannadata/.DS_Store",
+    "data/downloads/transfermarkt_kit/__pycache__",
+    "submission/.DS_Store",
+    "tmp/pdfs/club_review"
+  ],
+  "verified_duplicate": {
+    "removed_path": "submission/football_scouting",
+    "recover_from": "archive/bundles/club_recruitment_project_before_cleanup.zip",
+    "archive_sha256": "2b92a6ea3fa93588c9bfe06e2a6948230385c9292ba102bba245814bd91fb43d",
+    "identical_files": 47,
+    "bytes": 43230853
+  }
+}

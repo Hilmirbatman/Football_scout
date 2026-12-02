@@ -1,0 +1,13 @@
+period,model,n,rmse
+comparison_2020_2022,ridge_basics,4705,0.5485140584407396
+comparison_2020_2022,ridge_plus_style,4705,0.5463646543137453
+comparison_2020_2022,boost_basics,4705,0.548430441883226
+comparison_2020_2022,boost_plus_style,4705,0.5475114560055435
+comparison_2020_2022,boost_plus_style_events,4705,0.5446513661552731
+comparison_2020_2022,boost_plus_style_history,4705,0.5488190028021799
+confirmation_2023_2024,ridge_basics,3132,0.5487051667846964
+confirmation_2023_2024,ridge_plus_style,3132,0.5478805523095082
+confirmation_2023_2024,boost_basics,3132,0.5494298471415421
+confirmation_2023_2024,boost_plus_style,3132,0.5493280442951516
+confirmation_2023_2024,boost_plus_style_events,3132,0.5476650712717009
+confirmation_2023_2024,boost_plus_style_history,3132,0.5478801570867753

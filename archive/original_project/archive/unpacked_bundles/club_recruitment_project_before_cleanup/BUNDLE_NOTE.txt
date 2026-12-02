@@ -1,0 +1,4 @@
+Focused club recruitment study, approved AGF worked example.
+Includes compact data, source, executed notebook, results and report draft.
+Historical exploratory analyses referenced in README remain in the original workspace.
+Authors and actual contributions must be supplied before submission.

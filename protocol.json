@@ -1,0 +1,55 @@
+{
+  "written": "2026-12-01, before any outcome in this folder was computed",
+  "question": "Can a smaller club use similarity search to find affordable central midfielders who play like established, highly valued midfielders, and does that resemblance identify players whose market value later grows?",
+  "disclosure": "Earlier exploratory work in this project looked at the same seasons (all positions, an averaged star profile). This is a cleaner, pre-specified re-analysis, not an untouched holdout.",
+
+  "position": "CM",
+  "decision_date": "1 July after the season (season_start + 1); calendar-year leagues use the same date",
+  "excluded_seasons": [2019],
+  "excluded_reason": "the COVID-delayed 2019/20 season ran past the July decision date",
+  "value_rule": "latest Transfermarkt valuation on or before the date, at most 365 days old",
+  "outcome_rule": "next value = latest valuation on or before the decision date + 1 year, at most 365 days old and dated after the decision date (a new valuation)",
+
+  "candidate_age": [21, 25],
+  "candidate_value_cap_eur": 5000000,
+  "pool_size_note": "the cap was chosen from pool sizes only (EUR 3m gives 116-183 players per window, EUR 5m 134-223)",
+
+  "references_per_window": 10,
+  "reference_rule": "the 10 central midfielders with the highest market value at the decision date (any age); each is kept as an individual reference",
+  "placebo_rule": "the 10 central midfielders whose value is closest to the median CM value at the decision date",
+
+  "shingles": "action@zone tokens (14 action types x 9 pitch zones); count per 900 minutes = round(10 x rate per 90), capped at 50; token t with count c becomes the set elements t#1..t#c, so Jaccard of the sets = weighted Jaccard of the counts",
+  "similarity_score": "star_max = highest Jaccard similarity to any reference player (primary); star_top3 = mean of the 3 highest (sensitivity)",
+  "minhash_hashes": 120,
+  "minhash_seed": 41,
+  "lsh_choice": "bands x rows with bands*rows = 120, chosen on the 2016 development window as the cheapest setting with at least 95% recall of each reference's exact top-10 neighbours, then frozen",
+
+  "outcome_primary": "log(next value) - log(value)",
+  "outcomes_secondary": ["moves to a club whose observed squad value is at least 1.5x his current club's", "still a regular player next season (a profile with at least 900 event minutes)"],
+  "missing_outcome_bounds": "missing primary outcomes set to the window's 10th (pessimistic) and 90th (optimistic) percentile of observed outcomes",
+
+  "regression": "OLS of the primary outcome on star_max_z and placebo_z with controls log value, age, age^2, log minutes, league and season; standard errors clustered by player",
+  "ridge_alpha": 20,
+  "ridge_features_base": "age, age^2, log value, log minutes, the 35 per-90 and ratio statistics of the profile, league",
+  "ridge_features_plus": "base + star_max_z, star_top3_z, placebo_z",
+  "ridge_training": "only windows whose outcome is observed by the decision date (earlier windows)",
+  "evaluation_windows": [2018, 2020, 2021, 2022, 2023],
+  "live_window": 2024,
+
+  "backtest_picks_per_window": 10,
+  "price_bands_eur": [0, 500000, 1000000, 2000000, 3000000, 5000000],
+  "budget_matching": "every strategy picks the same number of players from each price band (allocated in proportion to the pool), so spending is comparable",
+  "strategies": ["star-like (LSH)", "cheapest", "current output", "ridge without similarity", "ridge with similarity", "placebo (median-like)", "random"],
+  "current_output": "mean within league-season CM percentile of progressive passes, progressive carries, key passes, recoveries and interceptions per 90",
+  "bootstrap_replicates": 2000,
+  "seed": 41,
+
+  "case_club": "AGF (Danish Superliga), live window 2024 = decision date 1 July 2025; no future outcomes shown",
+
+  "amendments_before_outcomes": [
+    "Shingles: each token count minus the median count of 2016 central midfielders (floored at 0), so only actions a player makes MORE than a typical CM become set elements. Reason: with raw counts every CM shares the many central passes (a random pair has Jaccard 0.61 vs 0.74 for the same player next season), so banding cannot separate neighbours; the excess sets give 0.15 vs 0.36. Cost: same-player identification across seasons drops from 23.4% to 20.2% top-1 (2016->2017). Decided on these retrieval numbers only.",
+    "LSH: bands x rows may use fewer than 120 hash functions (the first bands*rows). Grid on the 2016 window; the cheapest setting with >= 95% recall of each reference's exact top-10 candidates is 12 bands x 2 rows (recall 0.95, 45% of reference-candidate pairs checked)."
+  ],
+  "lsh_bands": 12,
+  "lsh_rows": 2
+}

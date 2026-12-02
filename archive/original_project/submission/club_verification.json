@@ -1,0 +1,31 @@
+{
+  "verified_date": "2026-12-01",
+  "unit_tests_passed": 13,
+  "executed_notebook_cells": 10,
+  "input_checksums_verified": 4,
+  "evaluation_club_windows": 327,
+  "evaluation_selections_per_strategy": 1635,
+  "case_club": "AGF",
+  "public_shortlist_rows": 10,
+  "pdf_pages": 4,
+  "pdf_non_whitespace_characters_including_footers": 10057,
+  "visual_review": "All four report pages and both notebook charts inspected; no clipping or overlaps",
+  "protocol_sha256": "2f00428a756d65b5ac56e0edbd014b39f4265c4d0977a8233ee1cf40f61a93f8",
+  "checks": [
+    "all shortlist sizes and price bands match",
+    "no shortlist exceeds reference spending",
+    "2024 sporting outcomes remain unscored",
+    "public AGF query contains no future outcomes",
+    "derived role percentiles excluded from style features",
+    "original input hashes match"
+  ],
+  "portable_run_without_original_cache": "passed",
+  "portable_quantitative_outputs_match": true,
+  "cleanup_validation": {
+    "unit_tests_passed": 13,
+    "executed_notebook_cells": 10,
+    "quantitative_outputs_unchanged": true,
+    "input_hashes_unchanged": true,
+    "relocated_valuation_source_found": true
+  }
+}

@@ -1,0 +1,68 @@
+FINAL PROJECT SUBMISSION CHECKLIST
+
+Main notebook: club_recruitment_appendix.ipynb
+Main report: submission/club_recruitment_report_draft.pdf
+
+Preserve the relative folder structure shown below. The notebook imports local modules and verifies the compact data; do not submit the notebook alone. No ZIP is created or required by this checklist.
+
+The supplied course brief requires the report, documented notebook/code, required data and individual contribution outline on DTU Learn. If data is too large for Learn, the brief permits a GitHub link. Upload packaging and size limits must be checked in Learn.
+
+Before submission: fill author names and actual contributions. The brief conflicts between December 4 and December 6; verify the official deadline and plan for December 4.
+
+A. SUBMIT: REPORT, NOTEBOOK AND RUNNABLE SUPPORT
+README.md
+club_recruitment_appendix.ipynb
+club_recruitment_protocol.json
+scouting_protocol.json
+requirements-scouting.txt
+run_club_recruitment.sh
+analysis/club_recruitment.py
+analysis/scouting_pipeline.py
+panna/__init__.py
+panna/scouting.py
+panna/cluster_search.py
+panna/valuation_history.py
+tests/test_club_recruitment.py
+tests/test_scouting.py
+submission/club_recruitment_report_draft.pdf
+data/scouting/manifest.json
+data/scouting/old_backtest_pool.parquet
+data/scouting/player_links.csv
+data/scouting/profiles.parquet
+data/scouting/valuations.parquet
+
+B. RECOMMENDED: SAVED RESULTS AND EXAMPLE
+results/club_recruitment/case_candidates.csv
+results/club_recruitment/case_cost_fit.png
+results/club_recruitment/case_incumbents.csv
+results/club_recruitment/case_metadata.json
+results/club_recruitment/cluster_choice.json
+results/club_recruitment/cluster_development.csv
+results/club_recruitment/cluster_profiles.csv
+results/club_recruitment/cluster_quality.csv
+results/club_recruitment/eligible_clubs.csv
+results/club_recruitment/model_audit.csv
+results/club_recruitment/player_predictions.parquet
+results/club_recruitment/prediction_metrics.csv
+results/club_recruitment/protocol_used.json
+results/club_recruitment/ranking_intervals.csv
+results/club_recruitment/ranking_missing_bounds.png
+results/club_recruitment/ranking_summary.csv
+results/club_recruitment/retrieval_audit.csv
+results/club_recruitment/shortlists.csv
+submission/agf_shortlist.csv
+submission/club_report_text.txt
+submission/club_report_metadata.json
+submission/club_verification.json
+
+C. OPTIONAL: ARTIFACT-BUILDING TOOLS
+analysis/build_club_notebook.py
+analysis/build_club_report.py
+analysis/execute_club_notebook.py
+analysis/package_club_recruitment.py
+.gitignore
+
+DO NOT INCLUDE AS PART OF THIS FOCUSED HAND-IN
+archive/; data/downloads/; data/pannadata/; data/transfermarkt/; slides/; results/scouting/; results/recruitment_validation/; other older analyses, notebooks and result files. Their role is documented in REPOSITORY_GUIDE.html. Keep them locally as research history.
+
+The two protocol files and analysis/scouting_pipeline.py are both required: the current study reuses the earlier pipeline's spending constraints and configuration. All five files under data/scouting/ are included because the notebook checks their recorded fingerprints.

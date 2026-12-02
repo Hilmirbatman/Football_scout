@@ -1,0 +1,6 @@
+{
+  "probes": 8,
+  "development_recall": 0.9820000000000001,
+  "rule": "Smallest probe count with mean development recall@10 >= 0.98; fix before evaluating later seasons",
+  "chosen_using_season": 2022
+}

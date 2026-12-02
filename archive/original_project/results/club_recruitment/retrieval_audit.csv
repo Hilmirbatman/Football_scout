@@ -1,0 +1,654 @@
+season,team_id,team_name,eligible,examined,returned,recall50,incumbent_clusters
+2021,6h553bwfqkoxayuv80uikkn42,Western Sydney Wanderers,73,72,50,0.98,0
+2021,c4ygb6mnh53kpl2mpxe52l8jw,Central Coast Mariners,323,321,50,1.0,0|1|2
+2021,3oj3koph7uf63y1f9zr8r7ylo,Newell's Old Boys,195,194,50,1.0,0|1
+2021,e8ma1lonj51sqmwy00mwnw1ke,Rosario Central,202,200,50,1.0,0|2
+2021,2sciofe2reang4qdncm1bihgr,San Lorenzo,324,321,50,1.0,0|1|2
+2021,1n4ioqcbh1hemy9ezzu6v86n7,Defensa y Justicia,251,249,50,1.0,1|2
+2021,7uh2y9tk3j8dk6zinfu38pygi,WSG Tirol,202,198,50,1.0,0|2
+2021,84gk4ytf9vr8oml51cqyit78w,Austria Wien,121,119,50,1.0,1
+2021,cyrrlv6l1onld5x247w1q1jlr,Beerschot,121,121,50,1.0,1
+2021,jb4xejoxjfk5a0a50bo8hvst,Seraing,251,248,50,1.0,1|2
+2021,547zzwqbiugzphhnrhj3z5k5i,Zulte Waregem,321,319,50,1.0,0|1|2
+2021,9njsy633rh1tyri7l2jaju5o,Eupen,321,314,50,1.0,0|1|2
+2021,3ix9om1svhd6obl0mbk1otgop,Cercle Brugge,248,242,50,1.0,1|2
+2021,2989v3kho9h5jaboe1nr7lx21,Sint-Truiden,250,247,50,1.0,1|2
+2021,1uk609mhtsfhokhaewjapb26,Kortrijk,72,72,50,1.0,0
+2021,2b57rbw94i9ohnbch52owvqtq,KV Oostende,319,311,50,0.98,0|1|2
+2021,bw9wm8pqfzcchumhiwdt2w15c,OH Leuven,194,193,50,1.0,0|1
+2021,1yd80wg4djlmtgkei51x0x4t6,Grêmio,324,323,50,1.0,0|1|2
+2021,2ldx5vhhqfz2rllkgp7wpa744,Fluminense,324,322,50,1.0,0|1|2
+2021,5p301ikmaba9gesscss3zo745,São Paulo,324,321,50,1.0,0|1|2
+2021,c7n1isjmpyqt5pj51yekr08wo,Internacional,122,122,50,1.0,1
+2021,9dlxuym0eab00j9ggrdr87soj,Greuther Fürth,249,242,50,1.0,1|2
+2021,bdlavlqj0dshxnepyfanzwu47,Arminia Bielefeld,249,247,50,1.0,1|2
+2021,eq1oq6y61xnzq88zu0cnw131z,Bochum,249,245,50,1.0,1|2
+2021,ex3psl8e3ajeypwjy4xfltpx6,Augsburg,251,247,50,1.0,1|2
+2021,8q1ul09cygzswb7tb456bmifv,Köln,251,249,50,1.0,1|2
+2021,f0w62l8zql3tukxsy8fqwp72x,Hertha BSC,251,242,50,1.0,1|2
+2021,1c7qokc1j5z50cjj4tcu32haa,Mainz 05,251,251,50,1.0,1|2
+2021,a8d2gb2nag8fy0itbuxmcibh2,Union Berlin,251,249,50,1.0,1|2
+2021,3dwlvz6cl4lcavvrg0y2dycrt,Stuttgart,251,248,50,1.0,1|2
+2021,72nmbktwvcj3wizfp37yjf0dp,Queens Park Rangers,249,249,50,1.0,1|2
+2021,3ptd7zlc5isrongig0wij2id4,Derby County,195,194,50,1.0,0|1
+2021,8kreqtde5jdktcib0kg7dknac,Birmingham City,323,318,50,1.0,0|1|2
+2021,aksa492u5hf93giwcn2zt1nzz,Luton Town,250,245,50,1.0,1|2
+2021,c5485h5qulh4l0k0py5b9xug1,Bristol City,324,320,50,1.0,0|1|2
+2021,4qioq44vcv619vnyy2rpovk4e,Stoke City,249,247,50,1.0,1|2
+2021,5n5baro467i8s8efkra3nhgux,Huddersfield Town,249,247,50,1.0,1|2
+2021,4l55eml592p3mmkgaa92v0xbe,Istra 1961,120,120,50,1.0,1
+2021,2lxdu85eno8hnzkzinx44wvjt,HNK Gorica,202,196,50,1.0,0|2
+2021,c2it9800m1rcfbyhmwtxnp0vu,Osijek,201,199,50,1.0,0|2
+2021,2qui2adwsi022vu84b8gdw4z0,Mladá Boleslav,323,323,50,1.0,0|1|2
+2021,bp5x8iw8pstucx6s4iqht6xqf,Slovácko,250,228,50,0.98,1|2
+2021,aljua8crr0vkwit0j3m59jw9j,Sønderjyske,322,320,50,1.0,0|1|2
+2021,c165yjiny1qnmfdvefxvflnkc,Vejle,320,318,50,1.0,0|1|2
+2021,dbl7ir1qugqz8nvp1vzn8im50,OB,322,319,50,1.0,0|1|2
+2021,cftj6g399tknheudaxsdpfdgb,Viborg,322,321,50,0.98,0|1|2
+2021,ahnt9ejgwj58ul8auzdvi3czf,Silkeborg,199,199,50,1.0,0|2
+2021,36g6ifzjliec1jqnbtf7yesme,AaB,248,247,50,1.0,1|2
+2021,64bxxwu2mv2qqlv0monbkj1om,Burnley,251,247,50,1.0,1|2
+2021,4t83rqbdbekinxl5fz2ygsyta,Watford,251,245,50,1.0,1|2
+2021,suz80crpy3anixyzccmu6jzp,Norwich City,324,320,50,0.98,0|1|2
+2021,1c8m2ko0wxq1asfkuykurdr0y,Crystal Palace,324,320,50,1.0,0|1|2
+2021,7vn2i2kd35zuetw6b38gw9jsz,Newcastle United,324,318,50,1.0,0|1|2
+2021,4txjdaqveermfryvbfrr4taf7,West Ham United,195,191,50,1.0,0|1
+2021,48gk2hpqtsl6p9sx9kjhaydq4,Leeds United,324,316,50,1.0,0|1|2
+2021,7yx5dqhhphyvfisohikodajhv,Brentford,323,318,50,1.0,0|1|2
+2021,e5p0ehyguld7egzhiedpdnc3w,Brighton & Hove Albion,251,248,50,1.0,1|2
+2021,d5ydtvt96bv7fq04yqm2w2632,Southampton,202,200,50,1.0,0|2
+2021,8jw3s68b9lil5xcgjvbcmrgc2,Jagiellonia Białystok,250,249,50,1.0,1|2
+2021,5iq037iifttb7jw2zkz2z57pj,Radomiak Radom,195,193,50,1.0,0|1
+2021,afx3euq4owjdonw2gmsu842nz,Wisła Płock,250,250,50,1.0,1|2
+2021,d7i1aj8vnexyqv76yt03d54wc,Piast Gliwice,251,250,50,1.0,1|2
+2021,ed5nwjz5za3oyi20nxzgqivmx,RKC Waalwijk,121,121,50,1.0,1
+2021,2uuh2bir8ktof0uxfo06lb4ox,PEC Zwolle,248,246,50,1.0,1|2
+2021,89w5c6pw7vn0dxypi61tt0g4k,Sparta Rotterdam,121,118,50,0.98,1
+2021,b79uipsy57y1jqpy07h4i5ovk,Go Ahead Eagles,120,120,50,1.0,1
+2021,bk5ltsueqmeng29eovd8m2tml,Willem II,121,121,50,1.0,1
+2021,ears40cp6opsgvhsy0dgyszpd,Cambuur,247,244,50,1.0,1|2
+2021,3ebril33e08ddzob4bhq8awsr,Fortuna Sittard,249,242,50,1.0,1|2
+2021,8iawijq7s9s6d85mjz8wdslki,NEC,323,319,50,1.0,0|1|2
+2021,dac758ef858jbq7pcb3gfwite,Heracles,248,243,50,1.0,1|2
+2021,4zi8i3n0jh3fp0hh23zt09nq1,Apollon Smirnis,121,121,50,1.0,1
+2021,8f2ud0np10grf6a1ke620ma4s,Lamia,251,250,50,1.0,1|2
+2021,dozhxtpww3paixmvttljtduge,Panaitolikos,323,323,50,1.0,0|1|2
+2021,4gex5os8jassavy6lopipbcz3,Atromitos,120,120,50,1.0,1
+2021,937i26v5naqzhwxcelwtgou3u,Volos NFC,251,245,50,1.0,1|2
+2021,gafj2w5j6j5u1k05xdgi3yqp,Ionikos,250,239,50,0.98,1|2
+2021,1kij1j9oyr97sxtd0hvgnre10,PAS Giannina,122,121,50,1.0,1
+2021,4yg9ttzw0m51048doksv8uq5r,Elche,121,121,50,1.0,1
+2021,50x1m4u58lffhq6v6ga1hbxmy,Mallorca,194,193,50,1.0,0|1
+2021,82q9159y2u7mkfn3z6hy75r4o,Cádiz,323,320,50,1.0,0|1|2
+2021,4dtdjgnpdq9uw4sdutti0vaar,Alavés,250,247,50,1.0,1|2
+2021,26fes5ubaeq0fk1nay2pj2ob2,Granada,250,249,50,1.0,1|2
+2021,3budh3j9xivsid3ptm8ptpy4k,Rayo Vallecano,194,193,50,1.0,0|1
+2021,4grc9qgcvusllap8h5j6gc5h5,Levante,322,315,50,0.98,0|1|2
+2021,c8llrezkm3b3op4afrou6b487,Espanyol,251,249,50,1.0,1|2
+2021,2l0ldgiwsgb8d6y3z0sfgjzyj,Osasuna,251,247,50,1.0,1|2
+2021,6f27yvbqcngegwsg2ozxxdj4,Celta de Vigo,324,321,50,1.0,0|1|2
+2021,54ph1k82y99hhjsf7m2usns8u,Atlético San Luis,250,247,50,1.0,1|2
+2021,c1wcescnsnfuyv06enhwaoqr6,Tijuana,251,250,50,1.0,1|2
+2021,8jjxbd5vr23vhu1v5r21rzkrn,Atlas,251,246,50,0.98,1|2
+2021,2ei66pjfsrr6uxqp1bywq31lo,León,323,321,50,1.0,0|1|2
+2021,17o35s8assv3kamxowzz77k4r,Clermont,193,192,50,1.0,0|1
+2021,2khen2a38l2hkx33s73pehl6o,Metz,250,248,50,1.0,1|2
+2021,3unkqo2g6ag99gd5ynz1j7vse,Troyes,202,201,50,1.0,0|2
+2021,70nn27vgkt6l48lvv5e66q7ww,Lorient,202,201,50,1.0,0|2
+2021,75qj99fhg5c0ztj2tva5u4uii,Angers SCO,322,316,50,1.0,0|1|2
+2021,98dr7jscv8adc8zgi2u403oij,Bordeaux,195,191,50,1.0,0|1
+2021,2sc9xfhu6tbru9hhlhr4a89zn,Saint-Étienne,194,193,50,1.0,0|1
+2021,750ustvk4jfqmo8q4gnrcxy7z,Nantes,194,194,50,1.0,0|1
+2021,3adj8hkws0z1al232bg2h6tk0,Brest,121,121,50,1.0,1
+2021,2cjpmotqo8phcqfpgo9xf4gel,Montpellier,195,193,50,1.0,0|1
+2021,apsqaaege20za4re5wm6bzq9a,Chicago Fire,73,73,50,1.0,0
+2021,oisd4xgg4qxt18c7tikdejbe,Montréal,194,194,50,1.0,0|1
+2021,3olfhpj6emfhceudd95ytb9gy,Sporting KC,323,321,50,1.0,0|1|2
+2021,1oogd0fpwledjm2ycsuv7afze,Nashville SC,323,322,50,0.98,0|1|2
+2021,5qw82lpi6fio4fbljihlyyulb,DC United,323,322,50,1.0,0|1|2
+2021,cdmq2tqfwo5td2ztv1s62bqlf,Vancouver Whitecaps,248,245,50,1.0,1|2
+2021,eaqreat4kxwvah0bvwg1wtoq5,Orlando City,322,319,50,1.0,0|1|2
+2021,4gi4qw4gt6nfq0c6r8y574qgp,Dallas,193,192,50,1.0,0|1
+2021,6x8hnvh0kwd576v1ustzv6r30,Belenenses,249,247,50,1.0,1|2
+2021,4a3yqn3kt1l18oklr7zxo4f1s,Moreirense,249,246,50,1.0,1|2
+2021,a4hzxqvnwxe9frlt8fvxfmppa,Tondela,248,245,50,1.0,1|2
+2021,7fn0aazbc8nx0u040aulozds1,Vizela,249,248,50,1.0,1|2
+2021,dich5v7sw466smbqap0d9rbyj,Arouca,322,320,50,1.0,0|1|2
+2021,7kfx3xpj2c2wxinsyi16i9gaz,Marítimo,249,247,50,1.0,1|2
+2021,cmbqc74mshg77ra7mywec2a6b,Santa Clara,194,193,50,1.0,0|1
+2021,491xixnlsp75o7cr3w2gc1o0z,Paços de Ferreira,249,249,50,1.0,1|2
+2021,22mo7qbsnyi8wtucpvhgvhw2q,Estoril,248,247,50,1.0,1|2
+2021,ebcxfnmnxrxvv6lcjsahgd38j,Al Fayha,122,122,50,1.0,1
+2021,2ry1fixv27p3xepazsxcuyoho,Al Shabab,323,319,50,1.0,0|1|2
+2021,g7em7tpuicehjy3wmsbimsee,Dundee,323,320,50,1.0,0|1|2
+2021,759fhii7hsnldanli06j5jmf6,Motherwell,247,245,50,1.0,1|2
+2021,87coxipr6ls77tnlba3eselx0,Ross County,122,116,50,0.98,1
+2021,ez46dadmx0virt38cgeq2n6pf,St. Johnstone,250,245,50,1.0,1|2
+2021,muo4d1nfi1vgyvz5n07tjmoo,St. Mirren,121,121,50,1.0,1
+2021,4qdzzur2cuuridyb0jso8mksi,Dundee United,321,319,50,1.0,0|1|2
+2021,49rkyo4do8uwj06geomw0xr4i,Salernitana,250,249,50,1.0,1|2
+2021,565sm63rjm2y7xeae0dcdbtnu,Venezia,322,317,50,1.0,0|1|2
+2021,4plikfte18rv8v4l89z803d4y,Sampdoria,122,120,50,1.0,1
+2021,5rwlg5cfv1hu7yf0ek1zxpzy3,Cagliari,249,246,50,1.0,1|2
+2021,4klvxyeh3xcus4ongu7c00mgc,Spezia,249,241,50,1.0,1|2
+2021,4kumqzwifv478caxed8zywlh3,Genoa,323,320,50,1.0,0|1|2
+2021,8le3orkfz6iix3jns6g9ojqjg,Empoli,200,199,50,1.0,0|2
+2021,ap6blbxhq9elm62vw6tutzlwg,Hellas Verona,195,192,50,1.0,0|1
+2021,dxq76zcvnokq07cszdx0i6kve,Udinese,202,200,50,1.0,0|2
+2021,6tuibxq39fdryu8ou06wcm0q3,Sassuolo,202,201,50,1.0,0|2
+2021,1lbrlj3uu8wi2h9j79snuoae4,Rizespor,323,320,50,1.0,0|1|2
+2021,cjbaf8s09qoa1n11r33gc560x,Göztepe,323,322,50,0.98,0|1|2
+2021,1be5kh0s1w7rnlgr52u4iwhcc,Altay,251,250,50,1.0,1|2
+2021,du1e3xdbp2q5z7jy31o0vt6t6,Yeni Malatyaspor,324,323,50,1.0,0|1|2
+2021,9irsyv431fpuqhqtfq9iwxf2u,Antalyaspor,324,322,50,1.0,0|1|2
+2021,2agzb2h4ppg7lfz9hn7eg1rqo,Gaziantep FK,321,317,50,1.0,0|1|2
+2021,8mr4jglhwoc9fs6ws8mp96qqf,Giresunspor,194,193,50,1.0,0|1
+2021,c3txoz57mu7w9y1jprvnv2flr,Fatih Karagümrük,200,197,50,1.0,0|2
+2021,c8ns6z3u8kxldv1zh1evu10rv,Kayserispor,250,248,50,1.0,1|2
+2021,efy1nhpn5l6hc27znhsptegba,Hatayspor,194,194,50,1.0,0|1
+2021,btqfm8txcvhi29sddmc9nr68,Lugano,322,318,50,1.0,0|1|2
+2021,ccwv4ymbs3u0q8xaby4hqb0jz,Servette,249,246,50,1.0,1|2
+2021,dk531bvjn5bmeonqs9hbbmfgr,Luzern,201,197,50,1.0,0|2
+2022,c4ygb6mnh53kpl2mpxe52l8jw,Central Coast Mariners,356,350,50,1.0,0|1|2
+2022,6lezh5aazy0xca1800e5dqxwl,Adelaide United,228,226,50,1.0,0|1
+2022,d08q2rnrt7mss1axbuu595tyu,Platense,357,351,50,1.0,0|1|2
+2022,5o5wtxn03ktvxcdrpxht5aqdp,Unión,357,351,50,1.0,0|1|2
+2022,ag3u5yhvyaxwtebl9xp5e2vaa,Independiente,206,201,50,1.0,0|2
+2022,3oj3koph7uf63y1f9zr8r7ylo,Newell's Old Boys,228,224,50,1.0,0|1
+2022,1rio0xlpk4s2ttmchsqjs6eik,Gimnasia La Plata,280,274,50,1.0,1|2
+2022,7tev5pifn8hdy4vlts0coha1b,Argentinos Juniors,227,224,50,1.0,0|1
+2022,cs3122cdx3g2nviltzfilmz5c,Tigre,228,224,50,1.0,0|1
+2022,e8ma1lonj51sqmwy00mwnw1ke,Rosario Central,357,351,50,1.0,0|1|2
+2022,7uh2y9tk3j8dk6zinfu38pygi,WSG Tirol,280,271,50,0.98,1|2
+2022,eljjik2vvlpy6d649mgwwivam,Rapid,151,150,50,1.0,1
+2022,jb4xejoxjfk5a0a50bo8hvst,Seraing,148,143,50,0.96,1
+2022,2b57rbw94i9ohnbch52owvqtq,KV Oostende,354,343,50,1.0,0|1|2
+2022,547zzwqbiugzphhnrhj3z5k5i,Zulte Waregem,150,146,50,1.0,1
+2022,1uk609mhtsfhokhaewjapb26,Kortrijk,354,344,50,1.0,0|1|2
+2022,2989v3kho9h5jaboe1nr7lx21,Sint-Truiden,279,272,50,1.0,1|2
+2022,9njsy633rh1tyri7l2jaju5o,Eupen,355,343,50,1.0,0|1|2
+2022,b7jmo07lqav0wfe2mtlzyspak,Mechelen,355,340,50,0.96,0|1|2
+2022,2nhn3ikl1ciq34w3hcp883d6p,Westerlo,75,75,50,1.0,0
+2022,3ix9om1svhd6obl0mbk1otgop,Cercle Brugge,353,343,50,1.0,0|1|2
+2022,2x94b2pn1o1tb5l1bbu8x9yu9,Botafogo,228,223,50,1.0,0|1
+2022,1icvp50kgaw8oduqmhyt3iex0,Santos,150,148,50,1.0,1
+2022,5h3amvo8ykt01u4h3upw3c5qf,Athletico Paranaense,228,225,50,1.0,0|1
+2022,2ldx5vhhqfz2rllkgp7wpa744,Fluminense,76,75,50,1.0,0
+2022,1f6qzkdjh8fih5ii1eyqmkolq,Atlético Mineiro,228,226,50,1.0,0|1
+2022,cz4a6wmzx2obyisadhgaccx7b,Schalke 04,151,149,50,1.0,1
+2022,eq1oq6y61xnzq88zu0cnw131z,Bochum,357,349,50,1.0,0|1|2
+2022,f0w62l8zql3tukxsy8fqwp72x,Hertha BSC,279,273,50,1.0,1|2
+2022,ex3psl8e3ajeypwjy4xfltpx6,Augsburg,280,256,50,0.98,1|2
+2022,8q1ul09cygzswb7tb456bmifv,Köln,151,149,50,1.0,1
+2022,cu0eztmjcsbydyp53aleznorw,Werder Bremen,279,274,50,1.0,1|2
+2022,1c7qokc1j5z50cjj4tcu32haa,Mainz 05,280,276,50,1.0,1|2
+2022,4l9mrqzmajz5crzlz50mtbt6x,Hoffenheim,280,274,50,1.0,1|2
+2022,a8d2gb2nag8fy0itbuxmcibh2,Union Berlin,280,256,50,1.0,1|2
+2022,6m5s30n9ej0dqfk1hfyrlkhdw,Rotherham United,352,340,50,1.0,0|1|2
+2022,egm6z8hhksfg8f6a49jigczxh,Reading,279,270,50,1.0,1|2
+2022,aksa492u5hf93giwcn2zt1nzz,Luton Town,280,273,50,1.0,1|2
+2022,suz80crpy3anixyzccmu6jzp,Norwich City,206,203,50,1.0,0|2
+2022,1r3545b2dzan8yqa80gtmcjch,Sunderland,279,277,50,1.0,1|2
+2022,f0figafm2v9h8ofo6slajj7xf,Hull City,205,205,50,1.0,0|2
+2022,410jti6axb01yhvbc0axsp8li,Swansea City,228,220,50,1.0,0|1
+2022,2lxdu85eno8hnzkzinx44wvjt,HNK Gorica,280,279,50,1.0,1|2
+2022,4l55eml592p3mmkgaa92v0xbe,Istra 1961,279,273,50,1.0,1|2
+2022,c2it9800m1rcfbyhmwtxnp0vu,Osijek,278,276,50,1.0,1|2
+2022,1v75g4bk8vzrvu0jmaro6lila,Hradec Králové,280,257,50,0.98,1|2
+2022,2qui2adwsi022vu84b8gdw4z0,Mladá Boleslav,356,337,50,1.0,0|1|2
+2022,a9vw7ikerpr4cuweeeka5aneg,Horsens,354,346,50,1.0,0|1|2
+2022,anga7587r1zv4ey71ge9zxol3,Lyngby,278,273,50,1.0,1|2
+2022,36g6ifzjliec1jqnbtf7yesme,AaB,276,272,50,1.0,1|2
+2022,dbl7ir1qugqz8nvp1vzn8im50,OB,76,74,50,0.96,0
+2022,9w3sjm5ml4sjr2v81oxzdrt8v,Randers,226,225,50,1.0,0|1
+2022,ahnt9ejgwj58ul8auzdvi3czf,Silkeborg,202,197,50,1.0,0|2
+2022,1pse9ta7a45pi2w2grjim70ge,AFC Bournemouth,280,272,50,1.0,1|2
+2022,1qtaiy11gswx327s0vkibf70n,Nottingham Forest,151,148,50,1.0,1
+2022,d5ydtvt96bv7fq04yqm2w2632,Southampton,280,279,50,1.0,1|2
+2022,b9si1jn1lfxfund69e9ogcu2n,Wolverhampton Wanderers,357,350,50,0.98,0|1|2
+2022,48gk2hpqtsl6p9sx9kjhaydq4,Leeds United,228,226,50,1.0,0|1
+2022,hzqh7z0mdl3v7gwete66syxp,Fulham,280,276,50,1.0,1|2
+2022,7yx5dqhhphyvfisohikodajhv,Brentford,280,270,50,1.0,1|2
+2022,ehd2iemqmschhj2ec0vayztzz,Everton,280,280,50,1.0,1|2
+2022,avxknfz4f6ob0rv9dbnxdzde0,Leicester City,357,354,50,1.0,0|1|2
+2022,1c8m2ko0wxq1asfkuykurdr0y,Crystal Palace,280,272,50,1.0,1|2
+2022,5iq037iifttb7jw2zkz2z57pj,Radomiak Radom,357,353,50,1.0,0|1|2
+2022,145oko43h2g50ck9kn3d51xae,Zagłębie Lubin,228,225,50,1.0,0|1
+2022,awc8tinkh5u7cy58a00ohg6al,Górnik Zabrze,357,347,50,1.0,0|1|2
+2022,8jw3s68b9lil5xcgjvbcmrgc2,Jagiellonia Białystok,356,354,50,1.0,0|1|2
+2022,d7i1aj8vnexyqv76yt03d54wc,Piast Gliwice,355,347,50,1.0,0|1|2
+2022,ears40cp6opsgvhsy0dgyszpd,Cambuur,277,272,50,1.0,1|2
+2022,3t0vjqtxc8wpjzv82i3oi2ova,Emmen,353,348,50,1.0,0|1|2
+2022,ed5nwjz5za3oyi20nxzgqivmx,RKC Waalwijk,278,272,50,1.0,1|2
+2022,6g9qrm72224jrk6tkxxxi8a9n,Volendam,279,273,50,1.0,1|2
+2022,dqk062lu0vm8epvytbm6r4mmf,Excelsior,149,146,50,1.0,1
+2022,b79uipsy57y1jqpy07h4i5ovk,Go Ahead Eagles,225,224,50,1.0,0|1
+2022,3ebril33e08ddzob4bhq8awsr,Fortuna Sittard,353,352,50,1.0,0|1|2
+2022,89w5c6pw7vn0dxypi61tt0g4k,Sparta Rotterdam,278,272,50,0.98,1|2
+2022,8iawijq7s9s6d85mjz8wdslki,NEC,227,219,50,1.0,0|1
+2022,8f2ud0np10grf6a1ke620ma4s,Lamia,151,151,50,1.0,1
+2022,gafj2w5j6j5u1k05xdgi3yqp,Ionikos,278,270,50,1.0,1|2
+2022,1j8ifp7frhzci6o6kvnl1glif,Levadiakos,151,149,50,1.0,1
+2022,c53eublb5ds9v1rlscm8x39pq,Asteras Tripolis,151,150,50,1.0,1
+2022,1kij1j9oyr97sxtd0hvgnre10,PAS Giannina,278,270,50,1.0,1|2
+2022,4gex5os8jassavy6lopipbcz3,Atromitos,356,351,50,1.0,0|1|2
+2022,937i26v5naqzhwxcelwtgou3u,Volos NFC,357,350,50,1.0,0|1|2
+2022,4yg9ttzw0m51048doksv8uq5r,Elche,355,343,50,1.0,0|1|2
+2022,82q9159y2u7mkfn3z6hy75r4o,Cádiz,279,274,50,1.0,1|2
+2022,4jelr92fsge73q39is6qvhxb3,Real Valladolid,356,352,50,1.0,0|1|2
+2022,50x1m4u58lffhq6v6ga1hbxmy,Mallorca,278,273,50,1.0,1|2
+2022,cobffe32r7g4skka9m19qib63,Almería,357,356,50,1.0,0|1|2
+2022,1n1j0wsl763lq7ee1k0c11c02,Getafe,279,270,50,1.0,1|2
+2022,3budh3j9xivsid3ptm8ptpy4k,Rayo Vallecano,280,275,50,0.98,1|2
+2022,7h7eg7q7dbwvzww78h9d5eh0h,Girona,356,349,50,0.98,0|1|2
+2022,c8llrezkm3b3op4afrou6b487,Espanyol,280,273,50,1.0,1|2
+2022,2l0ldgiwsgb8d6y3z0sfgjzyj,Osasuna,356,348,50,1.0,0|1|2
+2022,8mbtyq0has0uu0565fm9t5cdo,Burton Albion,278,270,50,1.0,1|2
+2022,69t8imcdaqlgfbds2p58596my,Bolton Wanderers,356,347,50,1.0,0|1|2
+2022,ccye1b5fvtq8tzlz0gosyw10b,Querétaro,228,223,50,1.0,0|1
+2022,ecphe4bqgmin2tzsohf50egvd,Juárez,280,277,50,1.0,1|2
+2022,ayabrorjqa1bj7jk1fdqu1t57,Pumas UNAM,227,223,50,1.0,0|1
+2022,8jjxbd5vr23vhu1v5r21rzkrn,Atlas,228,228,50,1.0,0|1
+2022,2ei66pjfsrr6uxqp1bywq31lo,León,151,145,50,1.0,1
+2022,6xjy1q2m55iiwe8g1r1yffbc9,Ajaccio,205,204,50,1.0,0|2
+2022,9bxav814mkuhueiyivyive82d,Auxerre,355,349,50,1.0,0|1|2
+2022,17o35s8assv3kamxowzz77k4r,Clermont,227,223,50,1.0,0|1
+2022,3unkqo2g6ag99gd5ynz1j7vse,Troyes,228,224,50,1.0,0|1
+2022,75qj99fhg5c0ztj2tva5u4uii,Angers SCO,355,352,50,1.0,0|1|2
+2022,3adj8hkws0z1al232bg2h6tk0,Brest,355,346,50,1.0,0|1|2
+2022,70nn27vgkt6l48lvv5e66q7ww,Lorient,356,326,50,1.0,0|1|2
+2022,4aghw9tyi8ba3ju1ne83gmf9w,Toulouse,206,202,50,1.0,0|2
+2022,750ustvk4jfqmo8q4gnrcxy7z,Nantes,357,346,50,0.98,0|1|2
+2022,3c3jcs7vc1t6vz5lev162jyv7,Reims,206,206,50,1.0,0|2
+2022,7a7uyvix8axi28h7d3bwl4tbe,Inter Miami,77,76,50,1.0,0
+2022,5qw82lpi6fio4fbljihlyyulb,DC United,279,277,50,0.98,1|2
+2022,apsqaaege20za4re5wm6bzq9a,Chicago Fire,227,226,50,1.0,0|1
+2022,dna80a164iz5ta6pp6ivk64rx,Minnesota United,355,352,50,1.0,0|1|2
+2022,652hppivbqchvrp3wopx1isyt,Cincinnati,227,225,50,1.0,0|1
+2022,77o8sorlijzpr0t4s7231zzxp,Portland Timbers,280,277,50,1.0,1|2
+2022,1oogd0fpwledjm2ycsuv7afze,Nashville SC,357,354,50,1.0,0|1|2
+2022,28teusnamw1ujgh5di1auf2f7,Toronto,206,205,50,1.0,0|2
+2022,4gi4qw4gt6nfq0c6r8y574qgp,Dallas,278,274,50,1.0,1|2
+2022,3ko4vrn7aouqpdr21sv4ipcvj,New England,150,149,50,1.0,1
+2022,7kfx3xpj2c2wxinsyi16i9gaz,Marítimo,355,350,50,1.0,0|1|2
+2022,491xixnlsp75o7cr3w2gc1o0z,Paços de Ferreira,278,274,50,0.98,1|2
+2022,ewsf6evtguu9j7k6js4tlgl89,Casa Pia,278,275,50,1.0,1|2
+2022,cmbqc74mshg77ra7mywec2a6b,Santa Clara,148,145,50,1.0,1
+2022,cgvbluoerzbzcr7aaxge3wkcv,Rio Ave,278,272,50,1.0,1|2
+2022,co1i764h6b02husae71w6scs8,Portimonense,226,220,50,1.0,0|1
+2022,alyavx3ad35bp1xuwmqk7sgev,Chaves,279,272,50,1.0,1|2
+2022,7fn0aazbc8nx0u040aulozds1,Vizela,356,352,50,1.0,0|1|2
+2022,dich5v7sw466smbqap0d9rbyj,Arouca,226,218,50,1.0,0|1
+2022,a3o7a3tkzwjzwjlphzl531emn,Botoșani,151,147,50,1.0,1
+2022,czsohsjmwhettk5rmxh8re9gq,Petrolul 52,280,278,50,1.0,1|2
+2022,370w0gmyx6yp4pf86byr2n4k5,UTA Arad,228,224,50,1.0,0|1
+2022,7rkf49qi2tz8vkv7m6uayk8kq,U Craiova 1948,77,76,50,1.0,0
+2022,2xl3g56k2mbuwdbre46s29vt4,Al Wehda,357,352,50,1.0,0|1|2
+2022,c9swyor08g9pedxpe3n321svu,Al Hilal,77,77,50,1.0,0
+2022,enzoyc121va61wtmjf4cm7p3d,Kilmarnock,227,225,50,1.0,0|1
+2022,4qdzzur2cuuridyb0jso8mksi,Dundee United,355,350,50,1.0,0|1|2
+2022,759fhii7hsnldanli06j5jmf6,Motherwell,225,224,50,1.0,0|1
+2022,87coxipr6ls77tnlba3eselx0,Ross County,150,146,50,1.0,1
+2022,ez46dadmx0virt38cgeq2n6pf,St. Johnstone,278,270,50,1.0,1|2
+2022,besu5lkqmra07drq1czpr0tk4,Livingston,150,144,50,0.98,1
+2022,af91jdcs6x0bqkmdb78rokod2,Cremonese,228,225,50,1.0,0|1
+2022,4plikfte18rv8v4l89z803d4y,Sampdoria,356,354,50,1.0,0|1|2
+2022,ap6blbxhq9elm62vw6tutzlwg,Hellas Verona,357,353,50,1.0,0|1|2
+2022,4klvxyeh3xcus4ongu7c00mgc,Spezia,279,272,50,1.0,1|2
+2022,8le3orkfz6iix3jns6g9ojqjg,Empoli,355,350,50,0.98,0|1|2
+2022,bi1fxjrncd0ram0oi7ja1jyuo,Lecce,279,272,50,1.0,1|2
+2022,49rkyo4do8uwj06geomw0xr4i,Salernitana,128,124,50,1.0,2
+2022,67z1gqyiuzpmmb15q5fy7ntc4,Monza,76,76,50,1.0,0
+2022,ej5er0oyngdw138yuumwqbyqt,Bologna,228,227,50,1.0,0|1
+2022,6tuibxq39fdryu8ou06wcm0q3,Sassuolo,206,206,50,1.0,0|2
+2022,v0qx960sz1tq9mprlxrcnfl5,Ümraniyespor,355,351,50,1.0,0|1|2
+2022,4rjsyxn0rlbjggofvvpbmk8pc,İstanbulspor,280,277,50,1.0,1|2
+2022,f432akygffyamal3h6poig65t,Sivasspor,280,279,50,1.0,1|2
+2022,2agzb2h4ppg7lfz9hn7eg1rqo,Gaziantep FK,151,150,50,1.0,1
+2022,8mr4jglhwoc9fs6ws8mp96qqf,Giresunspor,151,149,50,1.0,1
+2022,9irsyv431fpuqhqtfq9iwxf2u,Antalyaspor,228,223,50,1.0,0|1
+2022,c8ns6z3u8kxldv1zh1evu10rv,Kayserispor,356,352,50,1.0,0|1|2
+2022,a7jkz1m32wntcvegrwjbr85t5,Ankaragücü,356,355,50,1.0,0|1|2
+2022,4idg23egrrvtrbgrg7p5x7bwf,Kasımpaşa,357,350,50,1.0,0|1|2
+2022,b9fc1umgats16gk6wr769wh8a,Sion,355,351,50,1.0,0|1|2
+2022,btqfm8txcvhi29sddmc9nr68,Lugano,151,149,50,1.0,1
+2022,dk531bvjn5bmeonqs9hbbmfgr,Luzern,227,224,50,0.98,0|1
+2022,3sb3j9l7dbjcalwpirp3u2f9g,Zürich,227,220,50,1.0,0|1
+2023,chu9blh367xs3yumct5tqto2q,Newcastle Jets,197,197,50,1.0,0|1
+2023,6j4xzc2g1eeafo6v1f38d4x22,Wellington Phoenix,170,167,50,1.0,1|2
+2023,2zjoq67ogz8lmaoesxkubxhp6,Instituto,197,193,50,1.0,0|1
+2023,d08q2rnrt7mss1axbuu595tyu,Platense,221,217,50,1.0,0|2
+2023,64a7qygl90q6k3319f29fwduo,Colón,294,291,50,0.98,0|1|2
+2023,1rio0xlpk4s2ttmchsqjs6eik,Gimnasia La Plata,196,191,50,1.0,0|1
+2023,3rw8ouixzsh3x8dgy8ifev925,Huracán,197,194,50,1.0,0|1
+2023,e8ma1lonj51sqmwy00mwnw1ke,Rosario Central,295,293,50,1.0,0|1|2
+2023,7tev5pifn8hdy4vlts0coha1b,Argentinos Juniors,172,169,50,1.0,1|2
+2023,a3kgi895b7b3ecfzmoyxbw2pl,Vélez Sarsfield,221,220,50,1.0,0|2
+2023,9njsy633rh1tyri7l2jaju5o,Eupen,292,291,50,1.0,0|1|2
+2023,1uk609mhtsfhokhaewjapb26,Kortrijk,219,216,50,1.0,0|2
+2023,4kzh86nfubfwsjzerl9pz73kl,RWDM,122,117,50,0.94,0
+2023,920raeoumft3q2wmvc296uceo,Sporting Charleroi,74,74,50,1.0,1
+2023,b7jmo07lqav0wfe2mtlzyspak,Mechelen,197,195,50,1.0,0|1
+2023,bw9wm8pqfzcchumhiwdt2w15c,OH Leuven,196,187,50,1.0,0|1
+2023,2989v3kho9h5jaboe1nr7lx21,Sint-Truiden,170,157,50,1.0,1|2
+2023,2nhn3ikl1ciq34w3hcp883d6p,Westerlo,196,193,50,0.98,0|1
+2023,3oau1zwakraexd8ej8xvtlaqo,Cuiabá,295,293,50,1.0,0|1|2
+2023,1vvaya787s5wg5geudzacya7m,Fortaleza,197,196,50,1.0,0|1
+2023,1icvp50kgaw8oduqmhyt3iex0,Santos,221,215,50,1.0,0|2
+2023,c7n1isjmpyqt5pj51yekr08wo,Internacional,197,195,50,0.98,0|1
+2023,2x94b2pn1o1tb5l1bbu8x9yu9,Botafogo,295,285,50,1.0,0|1|2
+2023,f0td6lvs326lppbwh1fj8v2ls,Corinthians,197,197,50,1.0,0|1
+2023,1f6qzkdjh8fih5ii1eyqmkolq,Atlético Mineiro,221,219,50,1.0,0|2
+2023,1y7e48j8swyafegsucvewse5a,Darmstadt 98,218,208,50,1.0,0|2
+2023,3xcg7xikgrn2x8oa65sopb2is,Heidenheim,122,122,50,1.0,0
+2023,8q1ul09cygzswb7tb456bmifv,Köln,221,218,50,0.98,0|2
+2023,eq1oq6y61xnzq88zu0cnw131z,Bochum,221,218,50,1.0,0|2
+2023,1c7qokc1j5z50cjj4tcu32haa,Mainz 05,221,220,50,1.0,0|2
+2023,ex3psl8e3ajeypwjy4xfltpx6,Augsburg,123,122,50,1.0,0
+2023,a8d2gb2nag8fy0itbuxmcibh2,Union Berlin,221,216,50,1.0,0|2
+2023,4l9mrqzmajz5crzlz50mtbt6x,Hoffenheim,172,167,50,1.0,1|2
+2023,cu0eztmjcsbydyp53aleznorw,Werder Bremen,221,215,50,0.96,0|2
+2023,8b523ujgl21tbc01me65q0aoh,Ipswich Town,74,74,50,1.0,1
+2023,4qioq44vcv619vnyy2rpovk4e,Stoke City,295,290,50,1.0,0|1|2
+2023,suz80crpy3anixyzccmu6jzp,Norwich City,172,159,50,1.0,1|2
+2023,4l55eml592p3mmkgaa92v0xbe,Istra 1961,221,217,50,1.0,0|2
+2023,1ej3fkeq5d7359enihddsxzae,Rijeka,220,209,50,0.96,0|2
+2023,bqcrqg0367eqzrt4vjb5apu6g,Bohemians 1905,98,96,50,0.96,2
+2023,1v75g4bk8vzrvu0jmaro6lila,Hradec Králové,221,196,50,0.98,0|2
+2023,4xbgquadoen1b303u4hi9nhg9,Pardubice,220,212,50,1.0,0|2
+2023,bp5x8iw8pstucx6s4iqht6xqf,Slovácko,220,213,50,1.0,0|2
+2023,bdz8tx20ekj1ryi2e2u13jdl,Jablonec,218,205,50,1.0,0|2
+2023,8gxd9ry2580pu1b1dd5ny9ymy,Hvidovre,221,214,50,1.0,0|2
+2023,c165yjiny1qnmfdvefxvflnkc,Vejle,122,112,50,0.92,0
+2023,dbl7ir1qugqz8nvp1vzn8im50,OB,72,72,50,1.0,1
+2023,anga7587r1zv4ey71ge9zxol3,Lyngby,292,288,50,1.0,0|1|2
+2023,9w3sjm5ml4sjr2v81oxzdrt8v,Randers,122,121,50,1.0,0
+2023,aksa492u5hf93giwcn2zt1nzz,Luton Town,221,219,50,1.0,0|2
+2023,bws31egwjda253q9lvykgnivo,Sheffield United,295,282,50,1.0,0|1|2
+2023,64bxxwu2mv2qqlv0monbkj1om,Burnley,197,196,50,0.98,0|1
+2023,7yx5dqhhphyvfisohikodajhv,Brentford,221,217,50,0.98,0|2
+2023,hzqh7z0mdl3v7gwete66syxp,Fulham,197,197,50,1.0,0|1
+2023,1qtaiy11gswx327s0vkibf70n,Nottingham Forest,123,123,50,1.0,0
+2023,b9si1jn1lfxfund69e9ogcu2n,Wolverhampton Wanderers,295,293,50,1.0,0|1|2
+2023,e5p0ehyguld7egzhiedpdnc3w,Brighton & Hove Albion,197,172,50,1.0,0|1
+2023,1c8m2ko0wxq1asfkuykurdr0y,Crystal Palace,123,120,50,1.0,0
+2023,ehd2iemqmschhj2ec0vayztzz,Everton,123,120,50,1.0,0
+2023,5iq037iifttb7jw2zkz2z57pj,Radomiak Radom,122,121,50,0.98,0
+2023,d7i1aj8vnexyqv76yt03d54wc,Piast Gliwice,171,169,50,1.0,1|2
+2023,145oko43h2g50ck9kn3d51xae,Zagłębie Lubin,74,74,50,1.0,1
+2023,7r1d7xdgcjgp61qxshpho7xck,Pogoń Szczecin,294,285,50,0.94,0|1|2
+2023,6g9qrm72224jrk6tkxxxi8a9n,Volendam,219,207,50,0.98,0|2
+2023,dac758ef858jbq7pcb3gfwite,Heracles,294,285,50,1.0,0|1|2
+2023,ed5nwjz5za3oyi20nxzgqivmx,RKC Waalwijk,121,120,50,1.0,0
+2023,1fttb31hnskynpku8qd09yhm8,Almere City,121,118,50,0.98,0
+2023,6hsriqr3ybvyg94w2k19oal50,Vitesse,219,209,50,1.0,0|2
+2023,2uuh2bir8ktof0uxfo06lb4ox,PEC Zwolle,217,214,50,1.0,0|2
+2023,dqk062lu0vm8epvytbm6r4mmf,Excelsior,218,212,50,1.0,0|2
+2023,89w5c6pw7vn0dxypi61tt0g4k,Sparta Rotterdam,295,283,50,0.98,0|1|2
+2023,3ebril33e08ddzob4bhq8awsr,Fortuna Sittard,219,215,50,1.0,0|2
+2023,1kij1j9oyr97sxtd0hvgnre10,PAS Giannina,123,123,50,1.0,0
+2023,8f2ud0np10grf6a1ke620ma4s,Lamia,221,215,50,1.0,0|2
+2023,8cxrfo5i448oo8yq25wnr8kul,Panserraikos,122,122,50,1.0,0
+2023,937i26v5naqzhwxcelwtgou3u,Volos NFC,195,194,50,1.0,0|1
+2023,dozhxtpww3paixmvttljtduge,Panaitolikos,220,215,50,0.98,0|2
+2023,c53eublb5ds9v1rlscm8x39pq,Asteras Tripolis,196,189,50,1.0,0|1
+2023,82q9159y2u7mkfn3z6hy75r4o,Cádiz,123,123,50,1.0,0
+2023,3budh3j9xivsid3ptm8ptpy4k,Rayo Vallecano,197,197,50,1.0,0|1
+2023,50x1m4u58lffhq6v6ga1hbxmy,Mallorca,220,219,50,1.0,0|2
+2023,1n1j0wsl763lq7ee1k0c11c02,Getafe,197,191,50,0.98,0|1
+2023,26fes5ubaeq0fk1nay2pj2ob2,Granada,294,293,50,1.0,0|1|2
+2023,cobffe32r7g4skka9m19qib63,Almería,197,196,50,1.0,0|1
+2023,2l0ldgiwsgb8d6y3z0sfgjzyj,Osasuna,220,214,50,0.98,0|2
+2023,4dtdjgnpdq9uw4sdutti0vaar,Alavés,122,122,50,1.0,0
+2023,74mcjsm72vr3l9pw2i4qfjchj,Villarreal,295,287,50,1.0,0|1|2
+2023,1ae3awgwm3i1jds5tfct5441j,Las Palmas,172,169,50,1.0,1|2
+2023,8jjxbd5vr23vhu1v5r21rzkrn,Atlas,172,172,50,1.0,1|2
+2023,ayabrorjqa1bj7jk1fdqu1t57,Pumas UNAM,294,288,50,1.0,0|1|2
+2023,b7hn6knkuxbpj1i8rmzapns7b,Necaxa,123,122,50,1.0,0
+2023,2ei66pjfsrr6uxqp1bywq31lo,León,295,289,50,1.0,0|1|2
+2023,54ph1k82y99hhjsf7m2usns8u,Atlético San Luis,197,190,50,1.0,0|1
+2023,17o35s8assv3kamxowzz77k4r,Clermont,195,189,50,1.0,0|1
+2023,2khen2a38l2hkx33s73pehl6o,Metz,219,217,50,1.0,0|2
+2023,23pqcgxu1tip265hbe01kszbt,Le Havre,171,170,50,1.0,1|2
+2023,70nn27vgkt6l48lvv5e66q7ww,Lorient,197,185,50,1.0,0|1
+2023,4aghw9tyi8ba3ju1ne83gmf9w,Toulouse,196,194,50,1.0,0|1
+2023,750ustvk4jfqmo8q4gnrcxy7z,Nantes,196,195,50,1.0,0|1
+2023,2cjpmotqo8phcqfpgo9xf4gel,Montpellier,197,195,50,1.0,0|1
+2023,71ajatxnuhc5cnm3xvgdky49w,Strasbourg,221,220,50,1.0,0|2
+2023,3adj8hkws0z1al232bg2h6tk0,Brest,172,166,50,1.0,1|2
+2023,oisd4xgg4qxt18c7tikdejbe,Montréal,221,219,50,1.0,0|2
+2023,cvrl5bces32x6fup1ks1hvets,Colorado Rapids,195,194,50,1.0,0|1
+2023,28teusnamw1ujgh5di1auf2f7,Toronto,170,167,50,1.0,1|2
+2023,6qr5y32dthc4dqycckwmfj1si,LA Galaxy,172,171,50,1.0,1|2
+2023,5qw82lpi6fio4fbljihlyyulb,DC United,221,209,50,1.0,0|2
+2023,29zyafx618w7tvp34n53pzwwb,Real Salt Lake,195,194,50,1.0,0|1
+2023,3olfhpj6emfhceudd95ytb9gy,Sporting KC,295,287,50,1.0,0|1|2
+2023,77o8sorlijzpr0t4s7231zzxp,Portland Timbers,221,211,50,1.0,0|2
+2023,apsqaaege20za4re5wm6bzq9a,Chicago Fire,196,196,50,1.0,0|1
+2023,dna80a164iz5ta6pp6ivk64rx,Minnesota United,293,290,50,1.0,0|1|2
+2023,1bksy4rix8pm8rjve81uqo8ut,New York City,196,195,50,1.0,0|1
+2023,a2jg79bf9ab1vj6iok2r328cc,SJ Earthquakes,294,292,50,1.0,0|1|2
+2023,1oogd0fpwledjm2ycsuv7afze,Nashville SC,197,197,50,1.0,0|1
+2023,alyavx3ad35bp1xuwmqk7sgev,Chaves,294,288,50,1.0,0|1|2
+2023,85nuf5511v5omdretfoh0c4k4,Estrela,123,123,50,1.0,0
+2023,4q3s76lhr7sjib1a40ipix0sa,Farense,220,211,50,1.0,0|2
+2023,7fn0aazbc8nx0u040aulozds1,Vizela,220,217,50,1.0,0|2
+2023,co1i764h6b02husae71w6scs8,Portimonense,220,218,50,1.0,0|2
+2023,cgvbluoerzbzcr7aaxge3wkcv,Rio Ave,220,213,50,1.0,0|2
+2023,4a3yqn3kt1l18oklr7zxo4f1s,Moreirense,195,192,50,1.0,0|1
+2023,ewsf6evtguu9j7k6js4tlgl89,Casa Pia,219,218,50,1.0,0|2
+2023,3b4nxgvmwzstmoq6borytkwx1,Boavista,292,291,50,1.0,0|1|2
+2023,czsohsjmwhettk5rmxh8re9gq,Petrolul 52,295,292,50,1.0,0|1|2
+2023,emg199zltqfkhovwtju2g9vrg,Hermannstadt,196,196,50,1.0,0|1
+2023,370w0gmyx6yp4pf86byr2n4k5,UTA Arad,197,197,50,1.0,0|1
+2023,3p3r3bt8hqpia1j9kr9olotwq,FCV Farul Constanţa,294,290,50,1.0,0|1|2
+2023,o1iwuxbv233ayidxpibbxy59,Al Taawoun,74,74,50,1.0,1
+2023,2ry1fixv27p3xepazsxcuyoho,Al Shabab,74,73,50,1.0,1
+2023,7dkxxicrwn77jpdfkwpnlnnyn,Al Ettifaq,295,282,50,1.0,0|1|2
+2023,ez46dadmx0virt38cgeq2n6pf,St. Johnstone,219,213,50,1.0,0|2
+2023,besu5lkqmra07drq1czpr0tk4,Livingston,123,123,50,1.0,0
+2023,87coxipr6ls77tnlba3eselx0,Ross County,122,121,50,1.0,0
+2023,enzoyc121va61wtmjf4cm7p3d,Kilmarnock,220,214,50,1.0,0|2
+2023,759fhii7hsnldanli06j5jmf6,Motherwell,219,217,50,1.0,0|2
+2023,g7em7tpuicehjy3wmsbimsee,Dundee,218,215,50,0.98,0|2
+2023,16agx0zka9x8hdd5t3xyn1goq,Mladost Lučani,197,196,50,1.0,0|1
+2023,5dogxolrtabaz69epd35liubg,Vojvodina,195,194,50,1.0,0|1
+2023,8le3orkfz6iix3jns6g9ojqjg,Empoli,221,215,50,1.0,0|2
+2023,5khizzei8z0qbb7exz622wxw3,Frosinone,295,292,50,1.0,0|1|2
+2023,49rkyo4do8uwj06geomw0xr4i,Salernitana,121,121,50,1.0,0
+2023,5rwlg5cfv1hu7yf0ek1zxpzy3,Cagliari,123,122,50,1.0,0
+2023,67z1gqyiuzpmmb15q5fy7ntc4,Monza,197,195,50,1.0,0|1
+2023,4kumqzwifv478caxed8zywlh3,Genoa,221,217,50,1.0,0|2
+2023,ap6blbxhq9elm62vw6tutzlwg,Hellas Verona,220,219,50,1.0,0|2
+2023,bi1fxjrncd0ram0oi7ja1jyuo,Lecce,219,217,50,1.0,0|2
+2023,dxq76zcvnokq07cszdx0i6kve,Udinese,221,217,50,1.0,0|2
+2023,6tuibxq39fdryu8ou06wcm0q3,Sassuolo,221,209,50,1.0,0|2
+2023,4rjsyxn0rlbjggofvvpbmk8pc,İstanbulspor,221,217,50,1.0,0|2
+2023,9badgd05ykw5xo8tm6zci5aeu,Pendikspor,294,289,50,1.0,0|1|2
+2023,2agzb2h4ppg7lfz9hn7eg1rqo,Gaziantep FK,221,216,50,1.0,0|2
+2023,f432akygffyamal3h6poig65t,Sivasspor,221,220,50,1.0,0|2
+2023,efy1nhpn5l6hc27znhsptegba,Hatayspor,292,284,50,1.0,0|1|2
+2023,c3txoz57mu7w9y1jprvnv2flr,Fatih Karagümrük,172,168,50,1.0,1|2
+2023,cw4lbdzlqqdvbkdkz00c9ye49,Konyaspor,123,123,50,1.0,0
+2023,84fpe0iynjdghwysyo5tizdkk,Alanyaspor,220,217,50,1.0,0|2
+2023,c8ns6z3u8kxldv1zh1evu10rv,Kayserispor,196,195,50,1.0,0|1
+2023,4idg23egrrvtrbgrg7p5x7bwf,Kasımpaşa,221,216,50,0.96,0|2
+2023,96jxcq0onij7zd9rwwkal8q1l,Lausanne-Sport,221,219,50,1.0,0|2
+2023,dty3ktxspuo8ayudnf0egkvx5,St.Gallen,220,211,50,0.96,0|2
+2023,btqfm8txcvhi29sddmc9nr68,Lugano,291,287,50,1.0,0|1|2
+2024,6j4xzc2g1eeafo6v1f38d4x22,Wellington Phoenix,182,177,50,1.0,0|1
+2024,7p460lrzt1kmp4rsofqa47eqy,Western United,92,90,50,0.98,2
+2024,c33jm806py6adse5wv9wx6ch1,Melbourne City,208,202,50,0.96,1|2
+2024,c4ygb6mnh53kpl2mpxe52l8jw,Central Coast Mariners,274,271,50,0.98,0|1|2
+2024,chu9blh367xs3yumct5tqto2q,Newcastle Jets,182,180,50,1.0,0|1
+2024,19ij50t7wklqr3w2bye5r7tp4,Lanús,208,201,50,1.0,1|2
+2024,1x5i9dl7uyrh5o2th8ore61e6,Central Córdoba SdE,275,253,50,1.0,0|1|2
+2024,5o5wtxn03ktvxcdrpxht5aqdp,Unión,208,205,50,1.0,1|2
+2024,2zjoq67ogz8lmaoesxkubxhp6,Instituto,182,181,50,1.0,0|1
+2024,3rw8ouixzsh3x8dgy8ifev925,Huracán,275,272,50,1.0,0|1|2
+2024,8inprqnxjps9ckiamn3cfoo8v,Independiente Rivadavia,208,205,50,1.0,1|2
+2024,cs3122cdx3g2nviltzfilmz5c,Tigre,115,112,50,0.96,1
+2024,ag3u5yhvyaxwtebl9xp5e2vaa,Independiente,208,204,50,1.0,1|2
+2024,7tev5pifn8hdy4vlts0coha1b,Argentinos Juniors,208,207,50,1.0,1|2
+2024,3lcvs7iiylixau81d0lruwsak,Rheindorf Altach,182,181,50,1.0,0|1
+2024,bm759tfjxbog9lhge0pbs219p,Blau-Weiß Linz,208,202,50,1.0,1|2
+2024,1vli32f09v65mc3vc6yh34z9f,Hartberg,181,179,50,1.0,0|1
+2024,9pn4d8sj6pmqidrhhlvev437k,Wolfsberger AC,208,204,50,1.0,1|2
+2024,1uk609mhtsfhokhaewjapb26,Kortrijk,270,257,50,0.98,0|1|2
+2024,4dtif7outbuivua8umbwegoo5,Dender,271,262,50,1.0,0|1|2
+2024,bw9wm8pqfzcchumhiwdt2w15c,OH Leuven,275,272,50,0.98,0|1|2
+2024,2989v3kho9h5jaboe1nr7lx21,Sint-Truiden,179,169,50,1.0,0|1
+2024,b7jmo07lqav0wfe2mtlzyspak,Mechelen,181,175,50,1.0,0|1
+2024,3ix9om1svhd6obl0mbk1otgop,Cercle Brugge,158,154,50,1.0,0|2
+2024,920raeoumft3q2wmvc296uceo,Sporting Charleroi,66,66,50,1.0,0
+2024,2ldx5vhhqfz2rllkgp7wpa744,Fluminense,115,113,50,1.0,1
+2024,5p301ikmaba9gesscss3zo745,São Paulo,67,66,50,1.0,0
+2024,1yd80wg4djlmtgkei51x0x4t6,Grêmio,115,113,50,1.0,1
+2024,e93fgat6j6g86zqul1m3m2kpn,Bahia,160,155,50,0.98,0|2
+2024,f0td6lvs326lppbwh1fj8v2ls,Corinthians,182,181,50,1.0,0|1
+2024,1f6qzkdjh8fih5ii1eyqmkolq,Atlético Mineiro,208,205,50,1.0,1|2
+2024,eq1oq6y61xnzq88zu0cnw131z,Bochum,208,208,50,1.0,1|2
+2024,6zwg0wxjie31da2i4wwh2h4ho,Holstein Kiel,205,203,50,1.0,1|2
+2024,85jtaw5dcxxx1yp8te6axh3p8,St. Pauli,207,189,50,1.0,1|2
+2024,3xcg7xikgrn2x8oa65sopb2is,Heidenheim,182,179,50,1.0,0|1
+2024,a8d2gb2nag8fy0itbuxmcibh2,Union Berlin,115,114,50,1.0,1
+2024,4l9mrqzmajz5crzlz50mtbt6x,Hoffenheim,208,194,50,1.0,1|2
+2024,cu0eztmjcsbydyp53aleznorw,Werder Bremen,275,271,50,1.0,0|1|2
+2024,ex3psl8e3ajeypwjy4xfltpx6,Augsburg,208,204,50,1.0,1|2
+2024,1c7qokc1j5z50cjj4tcu32haa,Mainz 05,182,182,50,1.0,0|1
+2024,7nk3gfpmnuay3xe6v58zsvp0y,Lokomotiva Zagreb,115,113,50,1.0,1
+2024,ahpwadw516qqa39whahl0o939,Slaven Koprivnica,182,181,50,1.0,0|1
+2024,auws85cw488audeo1rdgbvs2z,Varaždin,180,179,50,1.0,0|1
+2024,4l55eml592p3mmkgaa92v0xbe,Istra 1961,208,204,50,1.0,1|2
+2024,bqcrqg0367eqzrt4vjb5apu6g,Bohemians 1905,207,194,50,1.0,1|2
+2024,4xbgquadoen1b303u4hi9nhg9,Pardubice,208,201,50,1.0,1|2
+2024,1v75g4bk8vzrvu0jmaro6lila,Hradec Králové,275,267,50,1.0,0|1|2
+2024,bp5x8iw8pstucx6s4iqht6xqf,Slovácko,274,269,50,1.0,0|1|2
+2024,41eivtin75c5fu33x3zfx956b,Teplice,275,260,50,0.98,0|1|2
+2024,dchxm00ei80l8ljbcfpdill8k,Sigma Olomouc,208,208,50,1.0,1|2
+2024,bdz8tx20ekj1ryi2e2u13jdl,Jablonec,159,158,50,1.0,0|2
+2024,anga7587r1zv4ey71ge9zxol3,Lyngby,205,194,50,1.0,1|2
+2024,c165yjiny1qnmfdvefxvflnkc,Vejle,271,266,50,1.0,0|1|2
+2024,aljua8crr0vkwit0j3m59jw9j,Sønderjyske,271,264,50,1.0,0|1|2
+2024,9w3sjm5ml4sjr2v81oxzdrt8v,Randers,181,179,50,1.0,0|1
+2024,cftj6g399tknheudaxsdpfdgb,Viborg,206,202,50,1.0,1|2
+2024,36g6ifzjliec1jqnbtf7yesme,AaB,206,198,50,1.0,1|2
+2024,avxknfz4f6ob0rv9dbnxdzde0,Leicester City,182,177,50,1.0,0|1
+2024,8b523ujgl21tbc01me65q0aoh,Ipswich Town,115,113,50,1.0,1
+2024,d5ydtvt96bv7fq04yqm2w2632,Southampton,208,203,50,1.0,1|2
+2024,ehd2iemqmschhj2ec0vayztzz,Everton,115,112,50,1.0,1
+2024,hzqh7z0mdl3v7gwete66syxp,Fulham,208,200,50,1.0,1|2
+2024,b9si1jn1lfxfund69e9ogcu2n,Wolverhampton Wanderers,208,205,50,1.0,1|2
+2024,4txjdaqveermfryvbfrr4taf7,West Ham United,182,181,50,1.0,0|1
+2024,7yx5dqhhphyvfisohikodajhv,Brentford,182,181,50,1.0,0|1
+2024,1qtaiy11gswx327s0vkibf70n,Nottingham Forest,208,206,50,1.0,1|2
+2024,1c8m2ko0wxq1asfkuykurdr0y,Crystal Palace,275,273,50,1.0,0|1|2
+2024,e4282tj4jnq8h2to6sjr08jl,GKS Katowice,114,110,50,1.0,1
+2024,145oko43h2g50ck9kn3d51xae,Zagłębie Lubin,275,272,50,1.0,0|1|2
+2024,d7i1aj8vnexyqv76yt03d54wc,Piast Gliwice,181,179,50,1.0,0|1
+2024,2l1pdpvptdw9ois9qkrs9xi3c,Korona Kielce,275,270,50,1.0,0|1|2
+2024,13tihpiruaaa1xreofk5ovk43,Lechia Gdańsk,273,266,50,1.0,0|1|2
+2024,5iq037iifttb7jw2zkz2z57pj,Radomiak Radom,208,203,50,1.0,1|2
+2024,1fttb31hnskynpku8qd09yhm8,Almere City,182,178,50,1.0,0|1
+2024,ed5nwjz5za3oyi20nxzgqivmx,RKC Waalwijk,205,202,50,1.0,1|2
+2024,bk5ltsueqmeng29eovd8m2tml,Willem II,112,111,50,1.0,1
+2024,59t7flioj4w4mpwnrwbm0m8ck,NAC Breda,273,268,50,0.98,0|1|2
+2024,dac758ef858jbq7pcb3gfwite,Heracles,271,269,50,1.0,0|1|2
+2024,2uuh2bir8ktof0uxfo06lb4ox,PEC Zwolle,208,204,50,1.0,1|2
+2024,3ebril33e08ddzob4bhq8awsr,Fortuna Sittard,112,112,50,1.0,1
+2024,cos9hxi16eitbcbthof7zrm4m,Groningen,206,203,50,1.0,1|2
+2024,8iawijq7s9s6d85mjz8wdslki,NEC,113,112,50,1.0,1
+2024,8f2ud0np10grf6a1ke620ma4s,Lamia,207,202,50,1.0,1|2
+2024,c53eublb5ds9v1rlscm8x39pq,Asteras Tripolis,114,113,50,1.0,1
+2024,dozhxtpww3paixmvttljtduge,Panaitolikos,206,196,50,0.98,1|2
+2024,4gex5os8jassavy6lopipbcz3,Atromitos,113,112,50,1.0,1
+2024,8cxrfo5i448oo8yq25wnr8kul,Panserraikos,182,181,50,1.0,0|1
+2024,4jelr92fsge73q39is6qvhxb3,Real Valladolid,207,202,50,1.0,1|2
+2024,3krm0f4yr1l80j1sd7823f9xn,Leganés,115,114,50,1.0,1
+2024,1ae3awgwm3i1jds5tfct5441j,Las Palmas,275,270,50,1.0,0|1|2
+2024,3budh3j9xivsid3ptm8ptpy4k,Rayo Vallecano,274,272,50,1.0,0|1|2
+2024,1n1j0wsl763lq7ee1k0c11c02,Getafe,93,88,50,0.94,2
+2024,4dtdjgnpdq9uw4sdutti0vaar,Alavés,182,179,50,0.98,0|1
+2024,50x1m4u58lffhq6v6ga1hbxmy,Mallorca,114,113,50,1.0,1
+2024,2l0ldgiwsgb8d6y3z0sfgjzyj,Osasuna,207,199,50,1.0,1|2
+2024,6f27yvbqcngegwsg2ozxxdj4,Celta de Vigo,160,155,50,1.0,0|2
+2024,7h7eg7q7dbwvzww78h9d5eh0h,Girona,275,265,50,1.0,0|1|2
+2024,ccye1b5fvtq8tzlz0gosyw10b,Querétaro,208,205,50,1.0,1|2
+2024,8yn3l36qkq1fxbw4ufmwyfyt9,Santos Laguna,182,177,50,1.0,0|1
+2024,2ei66pjfsrr6uxqp1bywq31lo,León,182,176,50,1.0,0|1
+2024,b7hn6knkuxbpj1i8rmzapns7b,Necaxa,182,178,50,1.0,0|1
+2024,dsm1dxw4j3f973w7kzhe2n816,Mazatlán,208,206,50,1.0,1|2
+2024,8jjxbd5vr23vhu1v5r21rzkrn,Atlas,160,159,50,1.0,0|2
+2024,c1wcescnsnfuyv06enhwaoqr6,Tijuana,67,66,50,0.98,0
+2024,ecphe4bqgmin2tzsohf50egvd,Juárez,207,204,50,1.0,1|2
+2024,2sc9xfhu6tbru9hhlhr4a89zn,Saint-Étienne,274,270,50,1.0,0|1|2
+2024,75qj99fhg5c0ztj2tva5u4uii,Angers SCO,114,113,50,1.0,1
+2024,2cjpmotqo8phcqfpgo9xf4gel,Montpellier,275,270,50,1.0,0|1|2
+2024,23pqcgxu1tip265hbe01kszbt,Le Havre,207,203,50,0.98,1|2
+2024,4aghw9tyi8ba3ju1ne83gmf9w,Toulouse,182,180,50,1.0,0|1
+2024,3adj8hkws0z1al232bg2h6tk0,Brest,275,268,50,0.98,0|1|2
+2024,750ustvk4jfqmo8q4gnrcxy7z,Nantes,182,178,50,1.0,0|1
+2024,9bxav814mkuhueiyivyive82d,Auxerre,207,206,50,1.0,1|2
+2024,3xedluek08t2ka7oypwuullcn,Lens,93,92,50,0.98,2
+2024,dqq34048nqex146r77i5l8twq,Charlotte,181,180,50,1.0,0|1
+2024,28teusnamw1ujgh5di1auf2f7,Toronto,179,174,50,0.98,0|1
+2024,a2jg79bf9ab1vj6iok2r328cc,SJ Earthquakes,275,271,50,1.0,0|1|2
+2024,apsqaaege20za4re5wm6bzq9a,Chicago Fire,160,157,50,1.0,0|2
+2024,cvrl5bces32x6fup1ks1hvets,Colorado Rapids,158,153,50,1.0,0|2
+2024,oisd4xgg4qxt18c7tikdejbe,Montréal,274,267,50,1.0,0|1|2
+2024,4gi4qw4gt6nfq0c6r8y574qgp,Dallas,160,155,50,1.0,0|2
+2024,5qw82lpi6fio4fbljihlyyulb,DC United,275,253,50,1.0,0|1|2
+2024,1oogd0fpwledjm2ycsuv7afze,Nashville SC,182,179,50,1.0,0|1
+2024,7rh4h3y77fl3s7rdqp61si49g,St. Louis City,181,176,50,1.0,0|1
+2024,943ue6l8ylnidoygbi9p8op2h,Atlanta United,274,269,50,1.0,0|1|2
+2024,dna80a164iz5ta6pp6ivk64rx,Minnesota United,208,205,50,1.0,1|2
+2024,4q3s76lhr7sjib1a40ipix0sa,Farense,207,174,50,1.0,1|2
+2024,3b4nxgvmwzstmoq6borytkwx1,Boavista,205,202,50,1.0,1|2
+2024,85nuf5511v5omdretfoh0c4k4,Estrela,207,202,50,1.0,1|2
+2024,di8rq9fo3z0bnsx08jljhnnys,AVS,115,114,50,1.0,1
+2024,bwt8yfk8rkcwiwyr0mopd7wqd,Gil Vicente,206,203,50,1.0,1|2
+2024,99xu9ofwhlbp0lg1j4eiplgrg,Nacional,272,267,50,1.0,0|1|2
+2024,ewsf6evtguu9j7k6js4tlgl89,Casa Pia,271,267,50,1.0,0|1|2
+2024,4a3yqn3kt1l18oklr7zxo4f1s,Moreirense,179,176,50,1.0,0|1
+2024,dich5v7sw466smbqap0d9rbyj,Arouca,181,177,50,0.98,0|1
+2024,9m5ohkupwmvwc87v4gjj2vw4w,Unirea Slobozia,115,115,50,1.0,1
+2024,czsohsjmwhettk5rmxh8re9gq,Petrolul 52,207,205,50,1.0,1|2
+2024,a3o7a3tkzwjzwjlphzl531emn,Botoșani,181,180,50,1.0,0|1
+2024,3yo4oywqy61m0zjsnbi45xq1o,Oţelul Galați,208,205,50,1.0,1|2
+2024,3p3r3bt8hqpia1j9kr9olotwq,FCV Farul Constanţa,275,270,50,1.0,0|1|2
+2024,4djrvao40r1vgr4psfl5dzc80,Damac,208,205,50,1.0,1|2
+2024,ebcxfnmnxrxvv6lcjsahgd38j,Al Fayha,182,181,50,1.0,0|1
+2024,o1iwuxbv233ayidxpibbxy59,Al Taawoun,67,66,50,1.0,0
+2024,7w4300dn2tnd0eqmbtk531tkx,Al Khaleej,182,178,50,1.0,0|1
+2024,3eha2sarrs9ttx6mnxl92wacq,Al Kholood,208,204,50,1.0,1|2
+2024,87coxipr6ls77tnlba3eselx0,Ross County,207,194,50,0.98,1|2
+2024,ez46dadmx0virt38cgeq2n6pf,St. Johnstone,207,202,50,1.0,1|2
+2024,g7em7tpuicehjy3wmsbimsee,Dundee,207,200,50,1.0,1|2
+2024,enzoyc121va61wtmjf4cm7p3d,Kilmarnock,182,165,50,0.94,0|1
+2024,759fhii7hsnldanli06j5jmf6,Motherwell,274,272,50,1.0,0|1|2
+2024,muo4d1nfi1vgyvz5n07tjmoo,St. Mirren,206,187,50,0.98,1|2
+2024,16agx0zka9x8hdd5t3xyn1goq,Mladost Lučani,275,268,50,1.0,0|1|2
+2024,69yj0igv40jefp5ezs23ohmnd,Železničar Pančevo,274,265,50,1.0,0|1|2
+2024,3z0tiyynmxdyozfrpasdbpm0p,Radnički Kragujevac,160,157,50,1.0,0|2
+2024,7kto5aea8tybeo2qmspftn1nz,OFK Beograd,159,154,50,1.0,0|2
+2024,67z1gqyiuzpmmb15q5fy7ntc4,Monza,275,272,50,1.0,0|1|2
+2024,bi1fxjrncd0ram0oi7ja1jyuo,Lecce,208,204,50,1.0,1|2
+2024,5rwlg5cfv1hu7yf0ek1zxpzy3,Cagliari,208,202,50,1.0,1|2
+2024,5aosfavi55p40c65lkriqnqnl,Parma,275,271,50,1.0,0|1|2
+2024,7gnly6999wao1xarwct4p8fe9,Torino,208,205,50,1.0,1|2
+2024,ap6blbxhq9elm62vw6tutzlwg,Hellas Verona,160,156,50,1.0,0|2
+2024,8le3orkfz6iix3jns6g9ojqjg,Empoli,208,205,50,1.0,1|2
+2024,dxq76zcvnokq07cszdx0i6kve,Udinese,208,207,50,1.0,1|2
+2024,6uzfw7ahyxg4wrrfxo5u7qt0n,Como,275,267,50,1.0,0|1|2
+2024,4iqb7tq3rn4k3ynintvhxhx1i,Adana Demirspor,208,203,50,0.98,1|2
+2024,f432akygffyamal3h6poig65t,Sivasspor,93,91,50,1.0,2
+2024,bmgtxgipsznlb1j20zwjti3xh,Eyüpspor,208,193,50,1.0,1|2
+2024,2agzb2h4ppg7lfz9hn7eg1rqo,Gaziantep FK,182,178,50,1.0,0|1
+2024,2wewa9ecjudncv3fs8d3ind9l,Bodrum FK,208,205,50,1.0,1|2
+2024,cw4lbdzlqqdvbkdkz00c9ye49,Konyaspor,274,252,50,0.98,0|1|2
+2024,9irsyv431fpuqhqtfq9iwxf2u,Antalyaspor,182,180,50,1.0,0|1
+2024,84fpe0iynjdghwysyo5tizdkk,Alanyaspor,273,269,50,1.0,0|1|2
+2024,ag3mf21yz4g5ypnqr2j28crqb,Winterthur,208,205,50,1.0,1|2
+2024,b9fc1umgats16gk6wr769wh8a,Sion,182,178,50,1.0,0|1
+2024,dty3ktxspuo8ayudnf0egkvx5,St.Gallen,206,203,50,1.0,1|2
+2024,96jxcq0onij7zd9rwwkal8q1l,Lausanne-Sport,208,204,50,1.0,1|2

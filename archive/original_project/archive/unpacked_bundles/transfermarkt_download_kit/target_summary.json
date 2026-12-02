@@ -1,0 +1,9 @@
+{
+  "players": 23057,
+  "player_seasons": 71580,
+  "missing_profile_matches": 6591,
+  "linked_players_missing_values": 2059,
+  "missing_value_seasons": 19481,
+  "cache_source": "/Users/hilmir/.cache/pannadata/processed",
+  "scope": "Players in existing lsh_values.parquet, not every raw event player"
+}

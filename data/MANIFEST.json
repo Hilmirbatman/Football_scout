@@ -1,0 +1,22 @@
+{
+ "sources": [
+  "https://github.com/peteowen1/pannadata",
+  "https://github.com/dcaribou/transfermarkt-datasets"
+ ],
+ "rows_profiles": 54562,
+ "players": 20221,
+ "files": {
+  "profiles.parquet": {
+   "sha256": "c2f8b68361c3e114ce10648ceabee8bcd24a47237ba5c0fb458d14fc85b8f94d",
+   "content": "player-season event profiles (pannadata, Opta-based, 37 leagues, seasons 2016-2024 without 2019; >= 900 event minutes; one main club per player-season)"
+  },
+  "valuations.parquet": {
+   "sha256": "98b7058f26d2843ad6f3b7eba109cbe30e66fb336d35fc06b3975de5780eb886",
+   "content": "dated Transfermarkt market valuations (transfermarkt-datasets, CC0)"
+  },
+  "player_links.csv": {
+   "sha256": "981a6c0eeb563f28818b4ef9b1f826a9b5c5d986fd71884f1c0f896ac8c9752f",
+   "content": "pannadata player_id -> Transfermarkt id (birth date + name, else name + club-season)"
+  }
+ }
+}

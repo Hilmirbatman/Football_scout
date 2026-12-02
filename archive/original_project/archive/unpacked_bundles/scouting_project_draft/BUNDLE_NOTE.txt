@@ -1,0 +1,4 @@
+Self-contained focused project: compact derived data, executed notebook, source and report.
+Run run_scouting.sh or Run All in scouting_appendix.ipynb.
+Legacy acquisition and exploratory analyses referenced by archive READMEs are not included.
+Authors and actual contribution statements still need completion.

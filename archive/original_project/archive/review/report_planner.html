@@ -1,0 +1,313 @@
+<title>Scouting Report Planner</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a match-sheet — summary strip (budget + course topics) on top, then one row per analysis with a keep/maybe/cut toggle, report section and notes; team notes at the end. */
+:root {
+  --bg: #f5f6f3; --surface: #ffffff; --ink: #1c211d; --muted: #5d665f; --line: #dde1db;
+  --accent: #23794f; --accent-soft: #e2f0e7;
+  --keep: #23794f; --maybe: #b7791f; --cut: #a33b32;
+  --keep-bg: #e2f0e7; --maybe-bg: #f8eedb; --cut-bg: #f6e2df;
+  --display: "Barlow Condensed", "Arial Narrow", system-ui, sans-serif;
+  --body: "Inter", system-ui, -apple-system, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #121614; --surface: #1a201c; --ink: #e6ebe7; --muted: #9aa59d; --line: #2c342f;
+  --accent: #5cc28d; --accent-soft: #1f3529;
+  --keep: #5cc28d; --maybe: #e0a849; --cut: #e57e74;
+  --keep-bg: #1f3529; --maybe-bg: #3a2f1a; --cut-bg: #3d2421; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #121614; --surface: #1a201c; --ink: #e6ebe7; --muted: #9aa59d; --line: #2c342f;
+  --accent: #5cc28d; --accent-soft: #1f3529;
+  --keep: #5cc28d; --maybe: #e0a849; --cut: #e57e74;
+  --keep-bg: #1f3529; --maybe-bg: #3a2f1a; --cut-bg: #3d2421; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 14px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 24px 64px }
+.wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px }
+h1, h2 { font-family: var(--display); font-weight: 700; letter-spacing: .01em; text-wrap: balance; margin: 0 }
+h1 { font-size: 2.4rem; line-height: 1 }
+h2 { font-size: 1.4rem; text-transform: uppercase; letter-spacing: .04em }
+.lede { color: var(--muted); max-width: 68ch; margin: 6px 0 0 }
+.status-line { font-size: 12px; color: var(--muted); min-height: 1.2em }
+.summary { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 16px }
+@media (max-width: 720px) { .summary { grid-template-columns: 1fr } }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px; min-width: 0 }
+.label { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 600 }
+.budget-num { font-family: var(--mono); font-size: 1.6rem; font-variant-numeric: tabular-nums; margin-top: 4px }
+.budget-num small { font-size: .8rem; color: var(--muted) }
+.bar { height: 8px; background: var(--line); border-radius: 4px; overflow: hidden; margin-top: 10px; display: flex; gap: 2px }
+.bar span { display: block; height: 100% }
+.bar .k { background: var(--keep) } .bar .m { background: var(--maybe); opacity: .6 }
+.note-sm { font-size: 12px; color: var(--muted); margin-top: 8px }
+.topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px }
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; border: 1px solid var(--line); color: var(--muted) }
+.chip.on { background: var(--keep-bg); border-color: var(--keep); color: var(--ink) }
+.chip.part { background: var(--maybe-bg); border-color: var(--maybe); color: var(--ink) }
+.chip .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--line) }
+.chip.on .dot { background: var(--keep) } .chip.part .dot { background: var(--maybe) }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between }
+.filters { display: flex; flex-wrap: wrap; gap: 6px }
+.filters button, .seg button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); padding: 5px 12px; border-radius: 6px; cursor: pointer }
+.filters button[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink) }
+button:focus-visible, select:focus-visible, textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.group h2 { margin-bottom: 10px; display: flex; align-items: baseline; gap: 10px }
+.group h2 .count { font-family: var(--mono); font-size: .8rem; color: var(--muted); letter-spacing: 0 }
+.list { display: flex; flex-direction: column; gap: 10px }
+.item { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 16px; border-left-width: 4px }
+.item[data-status="keep"] { border-left-color: var(--keep) }
+.item[data-status="maybe"] { border-left-color: var(--maybe) }
+.item[data-status="cut"] { border-left-color: var(--cut); opacity: .72 }
+.item-head { min-width: 0 }
+.item-title { font-weight: 600; font-size: 15px }
+.meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; font-size: 12px; color: var(--muted) }
+.tag { font-family: var(--mono); font-size: 11px; padding: 1px 6px; border-radius: 4px; background: var(--accent-soft); color: var(--ink) }
+.tag.course { background: var(--keep-bg); border: 1px solid var(--keep) }
+.headline { grid-column: 1 / -1; margin: 0; color: var(--ink); max-width: 80ch }
+.controls { display: flex; flex-direction: column; gap: 6px; align-items: flex-end }
+.seg { display: inline-flex }
+.seg button { border-radius: 0; margin-left: -1px; padding: 5px 10px }
+.seg button:first-child { border-radius: 6px 0 0 6px; margin-left: 0 }
+.seg button:last-child { border-radius: 0 6px 6px 0 }
+.seg button[aria-pressed="true"][data-v="keep"] { background: var(--keep-bg); border-color: var(--keep); color: var(--keep); font-weight: 600; position: relative }
+.seg button[aria-pressed="true"][data-v="maybe"] { background: var(--maybe-bg); border-color: var(--maybe); color: var(--maybe); font-weight: 600; position: relative }
+.seg button[aria-pressed="true"][data-v="cut"] { background: var(--cut-bg); border-color: var(--cut); color: var(--cut); font-weight: 600; position: relative }
+select { font: inherit; font-size: 13px; padding: 4px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); color: var(--ink) }
+.comment { grid-column: 1 / -1 }
+textarea { width: 100%; font: inherit; font-size: 13px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--ink); resize: vertical; min-height: 38px }
+.saved { font-size: 11px; color: var(--muted); height: 14px }
+@media (max-width: 560px) { .item { grid-template-columns: 1fr } .controls { align-items: flex-start } }
+.notes-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px }
+.note { border-top: 1px solid var(--line); padding-top: 8px }
+.note .who { font-size: 12px; color: var(--muted) }
+.note p { margin: 2px 0 0; white-space: pre-wrap }
+.note button { font: inherit; font-size: 11px; background: none; border: none; color: var(--muted); cursor: pointer; padding: 0; text-decoration: underline }
+.note-form { display: flex; flex-direction: column; gap: 8px; margin-top: 8px }
+.primary { align-self: flex-start; font: inherit; font-weight: 600; background: var(--accent); color: var(--bg); border: none; border-radius: 6px; padding: 7px 14px; cursor: pointer }
+.empty { color: var(--muted); padding: 24px; text-align: center; border: 1px dashed var(--line); border-radius: 10px }
+@media (prefers-reduced-motion: no-preference) { .item { transition: opacity .15s, border-color .15s } }
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="label">DTU 02807 · Project D · report due 4 Dec</div>
+    <h1>Scouting Report Planner</h1>
+    <p class="lede">Every analysis we have built, one row each. Mark it keep, maybe or cut, pick where it goes in the report, and leave notes. Everything saves for the whole team, and Claude reads it back to draft the report with you.</p>
+    <div class="status-line" id="status" role="status"></div>
+  </header>
+
+  <section class="summary">
+    <div class="panel">
+      <div class="label">Character budget (limit 11,000)</div>
+      <div class="budget-num" id="budget">–</div>
+      <div class="bar" id="bar" aria-hidden="true"></div>
+      <div class="note-sm">Rough estimates: what each analysis needs as text in the report. Maybe items count at half.</div>
+    </div>
+    <div class="panel">
+      <div class="label">Course requirements</div>
+      <div class="topics" id="topics"></div>
+      <div class="note-sm" id="topic-note">Need at least one course topic used in an essential way (two preferred), plus at least one method from outside the course.</div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="filters" id="filters" role="group" aria-label="Show">
+      <button data-f="all" aria-pressed="true">All</button>
+      <button data-f="keep" aria-pressed="false">Keep</button>
+      <button data-f="maybe" aria-pressed="false">Maybe</button>
+      <button data-f="cut" aria-pressed="false">Cut</button>
+      <button data-f="open" aria-pressed="false">Undecided</button>
+    </div>
+    <div class="filters" role="group" aria-label="Group by">
+      <button data-g="area" aria-pressed="true">By topic</button>
+      <button data-g="section" aria-pressed="false">By report section</button>
+    </div>
+  </div>
+
+  <main id="items"><div class="empty">Loading the analyses…</div></main>
+
+  <section class="panel">
+    <h2>Team notes</h2>
+    <p class="note-sm" style="margin-top:4px">Storyline ideas, what the report should argue, questions for Claude. Shared with the group.</p>
+    <form class="note-form" id="note-form">
+      <label class="label" for="note-text">New note</label>
+      <textarea id="note-text" rows="3" placeholder="e.g. Lead with LSH + value for every player, then pressing as the outside dataset"></textarea>
+      <button class="primary" type="submit">Add note</button>
+    </form>
+    <div class="notes-list" id="notes"></div>
+  </section>
+</div>
+
+<script>
+const COURSE = [
+  ["mapreduce", "MapReduce"], ["lsh", "Similar items / LSH"], ["itemsets", "Frequent itemsets"],
+  ["clustering", "Clustering"], ["graph", "Graph clustering"]
+];
+const SECTIONS = ["", "Introduction", "Data", "Methods", "Results", "Discussion", "Appendix / notebooks only"];
+const LIMIT = 11000;
+const state = { items: new Map(), notes: [], filter: "all", group: "area", canWrite: true, uid: null, profiles: {} };
+let db = null, user = null;
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const status = t => { $("#status").textContent = t };
+
+function summary() {
+  let keep = 0, maybe = 0;
+  const hit = {}, part = {};
+  let outside = false, outsidePart = false;
+  for (const it of state.items.values()) {
+    const c = Number(it.chars) || 0;
+    if (it.status === "keep") keep += c; else if (it.status === "maybe") maybe += c / 2;
+    for (const t of it.topics || []) {
+      if (it.status === "keep") hit[t] = true; else if (it.status === "maybe") part[t] = true;
+    }
+    if ((it.outside || []).length) { if (it.status === "keep") outside = true; else if (it.status === "maybe") outsidePart = true; }
+  }
+  const total = keep + maybe;
+  $("#budget").innerHTML = `${Math.round(total).toLocaleString("en")} <small>/ 11,000 chars${total > LIMIT ? " · over by " + Math.round(total - LIMIT).toLocaleString("en") : ""}</small>`;
+  const k = Math.min(keep / LIMIT, 1) * 100, m = Math.min(maybe / LIMIT, 1 - k / 100) * 100;
+  $("#bar").innerHTML = `<span class="k" style="width:${k}%"></span><span class="m" style="width:${m}%"></span>`;
+  const chips = COURSE.map(([id, name]) => {
+    const cls = hit[id] ? "on" : part[id] ? "part" : "";
+    return `<span class="chip ${cls}"><span class="dot"></span>${esc(name)}</span>`;
+  });
+  chips.push(`<span class="chip ${outside ? "on" : outsidePart ? "part" : ""}"><span class="dot"></span>Outside method</span>`);
+  $("#topics").innerHTML = chips.join("");
+  const n = COURSE.filter(([id]) => hit[id]).length;
+  $("#topic-note").textContent = `${n} course topic${n === 1 ? "" : "s"} covered by kept analyses${outside ? ", plus an outside method" : ", no outside method kept yet"}. Green = kept, amber = only in maybe. Need at least one course topic (two preferred) and one outside method.`;
+}
+
+function itemHTML(it) {
+  const st = it.status || "";
+  const seg = ["keep", "maybe", "cut"].map(v =>
+    `<button type="button" data-v="${v}" aria-pressed="${st === v}" ${state.canWrite ? "" : "disabled"}>${v[0].toUpperCase() + v.slice(1)}</button>`).join("");
+  const opts = SECTIONS.map(s => `<option value="${esc(s)}" ${it.section === s ? "selected" : ""}>${s ? esc(s) : "Report section…"}</option>`).join("");
+  const tags = [
+    ...(it.topics || []).map(t => `<span class="tag course">${esc((COURSE.find(c => c[0] === t) || [, t])[1])}</span>`),
+    ...(it.outside || []).map(t => `<span class="tag">${esc(t)}</span>`)
+  ].join("");
+  return `<article class="item" data-id="${esc(it._id)}" data-status="${esc(st)}">
+    <div class="item-head">
+      <div class="item-title">${esc(it.title)}</div>
+      <div class="meta"><span>${esc(it.notebook)}</span><span>·</span><span>~${Number(it.chars || 0).toLocaleString("en")} chars</span>${tags}</div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Decision">${seg}</div>
+      <select aria-label="Report section" ${state.canWrite ? "" : "disabled"}>${opts}</select>
+    </div>
+    <p class="headline">${esc(it.headline)}</p>
+    <div class="comment">
+      <textarea rows="1" placeholder="Notes for the report: what to say, which figure, doubts…" aria-label="Notes for ${esc(it.title)}" ${state.canWrite ? "" : "disabled"}>${esc(it.comment)}</textarea>
+      <div class="saved"></div>
+    </div>
+  </article>`;
+}
+
+function render() {
+  summary();
+  const box = $("#items");
+  const all = [...state.items.values()].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  if (!all.length) { box.innerHTML = `<div class="empty">No analyses loaded yet. Claude adds them to this planner; reload in a moment if this stays empty.</div>`; return; }
+  const f = state.filter;
+  const shown = all.filter(it => f === "all" || (f === "open" ? !it.status : it.status === f));
+  if (!shown.length) { box.innerHTML = `<div class="empty">Nothing marked “${esc(f)}” yet.</div>`; return; }
+  const key = state.group === "area" ? (it => it.area || "Other") : (it => it.section || "No section yet");
+  const groups = new Map();
+  for (const it of shown) { const k = key(it); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(it) }
+  let order = [...groups.keys()];
+  if (state.group === "section") order.sort((a, b) => (SECTIONS.indexOf(a) + 99) % 99 - (SECTIONS.indexOf(b) + 99) % 99);
+  // keep focus and caret if the user is typing
+  const active = document.activeElement, activeId = active?.closest?.(".item")?.dataset.id;
+  if (active && active.tagName === "TEXTAREA" && activeId) return; // don't rebuild under the cursor; summary already updated
+  box.innerHTML = order.map(g => `<section class="group"><h2>${esc(g)} <span class="count">${groups.get(g).length}</span></h2>
+    <div class="list">${groups.get(g).map(itemHTML).join("")}</div></section>`).join("");
+}
+
+// ---- writes: one at a time per document
+const queues = new Map();
+function write(id, patch, savedEl) {
+  const prev = queues.get(id) || Promise.resolve();
+  const p = prev.then(() => db.doc("items/" + id).update(patch)).then(() => {
+    if (savedEl) savedEl.textContent = "Saved";
+  }).catch(e => {
+    if (e?.code === "invalid_argument") { state.canWrite = false; status("You can view this planner but not change it."); render(); }
+    else status("Could not save just now. Your change is still on screen; try again in a moment.");
+  });
+  queues.set(id, p);
+  return p;
+}
+const timers = new Map();
+$("#items").addEventListener("click", e => {
+  const b = e.target.closest(".seg button"); if (!b || !db || !state.canWrite) return;
+  const id = b.closest(".item").dataset.id, it = state.items.get(id);
+  const v = it.status === b.dataset.v ? "" : b.dataset.v;  // click again to clear
+  it.status = v; render(); write(id, { status: v });
+});
+$("#items").addEventListener("change", e => {
+  if (e.target.tagName !== "SELECT" || !db) return;
+  const id = e.target.closest(".item").dataset.id; state.items.get(id).section = e.target.value; write(id, { section: e.target.value }); render();
+});
+$("#items").addEventListener("input", e => {
+  if (e.target.tagName !== "TEXTAREA" || !db) return;
+  const ta = e.target, id = ta.closest(".item").dataset.id, saved = ta.nextElementSibling;
+  state.items.get(id).comment = ta.value; saved.textContent = "Typing…";
+  ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px";
+  clearTimeout(timers.get(id));
+  timers.set(id, setTimeout(() => write(id, { comment: ta.value }, saved), 900));
+});
+$("#items").addEventListener("focusout", e => {
+  if (e.target.tagName === "TEXTAREA") setTimeout(() => { if (!document.activeElement?.closest?.("textarea")) render() }, 0);
+});
+document.querySelectorAll("[data-f]").forEach(b => b.addEventListener("click", () => {
+  state.filter = b.dataset.f; document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b)); render();
+}));
+document.querySelectorAll("[data-g]").forEach(b => b.addEventListener("click", () => {
+  state.group = b.dataset.g; document.querySelectorAll("[data-g]").forEach(x => x.setAttribute("aria-pressed", x === b)); render();
+}));
+
+// ---- team notes
+async function renderNotes() {
+  const ids = [...new Set(state.notes.map(n => n.author).filter(Boolean))];
+  let ps = {};
+  try { if (user && ids.length) ps = await user.profiles(ids) } catch {}
+  const list = $("#notes");
+  if (!state.notes.length) { list.innerHTML = `<div class="note-sm">No notes yet. Add the first one above.</div>`; return; }
+  list.innerHTML = state.notes.map(n => `<div class="note" data-id="${esc(n._id)}">
+    <div class="who">${esc((ps[n.author] && ps[n.author].name) || (n.author === "claude" ? "Claude" : "Someone"))} · ${esc(new Date(n.created).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }))}
+    ${n.author && n.author === state.uid ? ` · <button type="button" data-del>Delete</button>` : ""}</div>
+    <p></p></div>`).join("");
+  list.querySelectorAll(".note").forEach((el, i) => { el.querySelector("p").textContent = state.notes[i].text });
+}
+$("#note-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  const t = $("#note-text").value.trim(); if (!t || !db) return;
+  try { await db.collection("notes").add({ text: t, author: state.uid || "", created: new Date().toISOString() }); $("#note-text").value = "" }
+  catch { status("Could not add the note. Check that you have edit access, then try again.") }
+});
+$("#notes").addEventListener("click", async e => {
+  if (!e.target.matches("[data-del]")) return;
+  const id = e.target.closest(".note").dataset.id;
+  try { await db.doc("notes/" + id).delete() } catch { status("Could not delete that note.") }
+});
+
+(async () => {
+  db = await claude.use("db");
+  user = await claude.use("user");
+  if (!db) { $("#items").innerHTML = `<div class="empty">The shared planner data is not available in this view. Open it on claude.ai while signed in.</div>`; return }
+  try { state.uid = user ? await user.id() : null } catch {}
+  try { const w = user ? await user.can("data.write") : null; if (w === false) { state.canWrite = false; status("You can view this planner but not change it.") } } catch {}
+  let loaded = false;
+  const t = setTimeout(() => { if (!loaded) status("Still waiting for the shared data. It may be slow to connect.") }, 10000);
+  db.collection("items").onSnapshot(snap => {
+    for (const d of snap.docs) state.items.set(d.id, { ...d.data(), _id: d.id });
+    for (const ch of snap.docChanges()) if (ch.type === "removed") state.items.delete(ch.doc.id);
+    if (!snap.metadata.fromCache) { loaded = true; clearTimeout(t); if ($("#status").textContent.startsWith("Still")) status("") }
+    render();
+  }, () => { clearTimeout(t); status("The analyses could not be loaded. Reload the page to try again.") });
+  db.collection("notes").orderBy("created", "desc").onSnapshot(snap => {
+    state.notes = snap.docs.map(d => ({ ...d.data(), _id: d.id })); renderNotes();
+  }, () => {});
+})();
+</script>

@@ -1,0 +1,17 @@
+{
+  "recorded_before_extension_run": "2026-12-01",
+  "purpose": "Compare k-means candidate routing with LSH for the same stylistic search; diagnose the existing ridge model",
+  "status": "Exploratory extension after the original results; original scouting protocol unchanged",
+  "course_topics": ["Similar items / locality-sensitive hashing", "General clustering: k-means and Davies-Bouldin evaluation"],
+  "outside_method": "Supervised ridge regression",
+  "clustering": {"k": 32, "n_init": 3, "max_iter": 100, "seed": 41},
+  "development_season": 2022,
+  "evaluation_seasons": [2023, 2024],
+  "probe_grid": [1, 2, 4, 8, 16, 32],
+  "selection_rule": "Smallest probe count with mean development recall@10 >= 0.98; fix before evaluating later seasons",
+  "minimum_development_recall": 0.98,
+  "queries_per_role": 25,
+  "representation": "Same current-season representation as LSH. Unsupervised index fitting sees the available candidate database, never future values.",
+  "prediction_metrics": "Player-season-weighted MAE and RMSE of one-year log-value change; observed outcomes only",
+  "prediction_baselines": ["zero change", "earlier-training weighted mean", "ridge basics", "ridge basics plus target similarity"]
+}

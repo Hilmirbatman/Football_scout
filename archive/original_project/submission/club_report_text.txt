@@ -1,0 +1,129 @@
+Affordable recruitment for a club's midfield
+
+DTU 02807 Computational Tools for Data Science | Draft | 1 December 2026
+
+Authors: [names to be supplied]. Actual contributions: notebook appendix.
+
+Question and practical contribution
+
+Can a smaller club shortlist affordable central midfielders suited to its incumbent role profile and identify stronger subsequent role activity than equally affordable alternatives? The motivation is to help clubs with limited resources make informed scouting decisions. We implement a club-specific search, separate stylistic fit from an activity forecast, and flag potential valuation discrepancies for further investigation.
+
+The system combines two course topics: k-means clustering with Davies-Bouldin evaluation [3], and locality-sensitive hashing (LSH) for similar-item retrieval [4]. Ridge regression [5] is the independently studied supervised-learning method. All methods serve one recruitment decision: finding candidates for ball progression and ball recovery in central midfield.
+
+Data, decision date and role outcome
+
+The compact snapshot contains 54,562 player-seasons for 20,221 players, derived from pannadata event profiles [1] and linked to dated Transfermarkt valuations [2]. It covers season starts 2016-2024 except 2019. Profiles require at least 900 event minutes; one main club spell is kept per player-season. This selects players with substantial observed participation.
+
+A decision uses profiles available by 1 July following the season start. The delayed 2019 season is excluded; calendar-year leagues also use the following July. Current market value is the latest record on or before that date and less than 365 days old. These estimates are proxies for affordability, not asking prices, actual transfer fees or total employment costs.
+
+The bounded role-activity index averages four equally weighted percentiles: progressive passes, progressive carries, recoveries and interceptions per 90. References are central midfielders in the same league and season, with at least 20 reference players. Next-season activity uses next-season references, including when a candidate changes position; a same-CM sensitivity is also reported.
+
+The index captures relative activity in a specified role. It does not measure total player quality, possession-adjusted contribution or wins. League-relative percentiles are not a league-strength adjustment. Missing metrics or an absent reliable next-season profile leave the outcome unknown; they do not imply zero minutes or failure.
+
+A transparent smaller-club scenario
+
+Eligible clubs have at least ten reliable profiles, at least 70% positive valuation coverage and two central midfielders. Within leagues with four or more such clubs, the bottom half by median observed player value forms the evaluation sample. This is a sampled-squad valuation proxy for a smaller club. Candidates are aged 21-28, valued above zero and at most EUR 3m, and are not current teammates. The ceiling is hypothetical.
+
+Course methods: a club profile becomes a shortlist
+
+Continuous summaries are standardised within the current CM database, mean-imputed and unit-normalised. Derived activity percentiles are excluded from search features. Action-zone frequencies become rounded counts per 900 minutes, capped at 50. Club targets are minutes-weighted means of incumbent CM vectors and token counts. The vector mean is renormalised. This represents continuity with the existing role profile, not a coach-specified tactical change.
+
+Our k-means implementation uses k-means++ initialisation and Lloyd updates, retaining the best of three runs by inertia. We compare k=2,3,4,5,6 on the 2021 development database and select the lowest Davies-Bouldin value: k=3. That count is frozen for later seasons, whose available profiles refit the clusters. Candidates must belong to a cluster occupied by at least one incumbent CM. Cluster IDs are computational groups; labels are not assumed to be natural tactical roles.
+
+Development k | Davies-Bouldin | Within-cluster sum of squares
+
+2 | 2.556 | 1533.3
+
+3 | 2.299 | 1400.4
+
+4 | 2.604 | 1339.1
+
+5 | 2.628 | 1294.4
+
+6 | 2.625 | 1258.5
+
+Hybrid LSH unites random-hyperplane buckets (24 bands, ten bits) and MinHash buckets (24 bands, four hashes). Multiset token replication gives weighted Jaccard; prefix minima avoid expanding the sets. Eligible bucket hits are reranked by 0.5 cosine + 0.5 weighted Jaccard, returning at most 50 candidates. A separate exact pass audits recall; it does not replace missing LSH candidates.
+
+Across 327 evaluation club-windows, mean recall of the exact eligible top-50 is 99.7%. LSH scores 98.1% of eligible candidates on average. 0 windows return fewer than five candidates. Recall is measured after the cluster gate; it does not establish that the gate preserves every useful player. Small restricted searches may favour exact search computationally.
+
+Outside method: two distinct ridge predictions
+
+Both ridge models minimise squared training error plus 20 times the squared coefficient norm. Median imputation, standardisation and league encoding fit on earlier data only. Inputs include age and age squared, log minutes, current role activity, progression, recovery, interceptions, pass accuracy, tackle success, dispossessions and key passes.
+
+The sporting model adds log current value and predicts next-season role activity, clipped to [0,1]. Its training labels must be observable by the decision date. The price model predicts log current market value and excludes current value from its inputs. Predicted log value minus observed log value is a valuation-gap signal; a positive gap flags a model discrepancy, not proven undervaluation.
+
+Past-cohort absolute prediction errors provide illustrative ranges using their 90th percentile. They are not guaranteed individual confidence intervals under league or time shifts. The club interface keeps price, fit, activity forecasts and ranges separate; it highlights candidates not dominated on price, fit and predicted activity.
+
+Historical evaluation under comparable spending
+
+Development uses season start 2021; evaluation uses 2022 and 2023, with sporting follow-up in 2023 and 2024. The 2024 query is available but has no sporting follow-up in this snapshot. Earlier project work explored these seasons, so this is an explicitly exploratory chronological evaluation, not an untouched holdout.
+
+Each club-window has five lists from one common retrieved pool. Previous activity is the reference. Alternatives rank by similarity, low value, predicted activity or valuation gap. Integer optimisation gives each list the reference price-band counts and no greater sum of starting market values. These are five alternatives for one position, not a proposed five-player purchase.
+
+Ranking | Observed | Activity | Missing-outcome bounds | Mean EUR m
+
+Previous activity | 65.7% | 0.617 | 0.406 to 0.748 | 1.32
+
+Similarity | 67.1% | 0.514 | 0.345 to 0.674 | 1.27
+
+Cheapest | 68.6% | 0.512 | 0.351 to 0.665 | 1.05
+
+Predicted activity | 64.5% | 0.622 | 0.401 to 0.756 | 1.31
+
+Valuation gap | 62.0% | 0.517 | 0.320 to 0.701 | 1.24
+
+Each method has 1,635 selections across 327 club-windows; candidates recur across clubs. Activity is the observed-outcome mean. Bounds assign every missing bounded activity score 0 or 1. They are sensitivity limits, not confidence intervals. The notebook also reports coverage, actual-club minutes, same-CM sensitivity and market-value follow-up.
+
+Predicted activity minus previous activity is +0.0045, with paired player-cluster bootstrap 95% interval [-0.0030, +0.0129] from 1,000 replicates. The interval contains zero. Resampling players preserves repeated selection dependence but conditions on fitted models and observed labels. Missing outcomes and shared league/year shocks remain unresolved.
+
+Prediction accuracy and shortlist value are different tests
+
+Decision season | Observed | Past mean RMSE | Previous RMSE | Ridge RMSE
+
+2022 | 61.9% | 0.159 | 0.141 | 0.128
+
+2023 | 71.2% | 0.149 | 0.149 | 0.137
+
+Ridge reduces forecast error relative to simple baselines in these later seasons, while its shortlist advantage over previous activity remains uncertain. Similarity and valuation-gap lists have lower observed role activity than the reference. Their different missingness prevents a simple population-wide superiority claim. A model-price gap therefore remains scouting evidence to examine, not a standalone purchasing rule.
+
+Worked example: AGF, central midfield
+
+The case uses the 2024-07-01 snapshot and a hypothetical EUR 3m ceiling. It is selected from pre-decision information and user preference, not subsequent player outcomes. The sampled squad has median observed player value EUR 0.80m; this is not the club's actual budget. The profile uses 4 incumbent CMs. The search returns 50 candidates from 218 eligible players.
+
+AGF is the user-selected illustration and falls outside the rule-selected lower-half club cohort. Its case does not contribute to the aggregate evaluation results.
+
+Candidate | Value EUR m | Fit | Activity forecast | Model value EUR m
+
+B. Van Durmen | 0.45 | 0.679 | 0.358 | 0.97
+
+D. Zdravkovski | 0.45 | 0.660 | 0.369 | 0.46
+
+C. Winther | 0.90 | 0.637 | 0.430 | 1.02
+
+J. Russell | 0.60 | 0.628 | 0.527 | 0.66
+
+V. Loturi | 0.50 | 0.621 | 0.525 | 0.82
+
+These rows follow the interface ordering: candidates on the price/fit/forecast Pareto frontier first, then similarity. A candidate is dominated if another costs no more, fits no worse and has at least as high predicted activity, with one strict improvement. This displays trade-offs without claiming a uniquely correct combined score. Future outcomes do not determine the displayed order.
+
+For B. Van Durmen, the activity forecast is 0.358, with illustrative past-error range [0.152, 0.564]. Its model value is EUR 0.97m versus recorded EUR 0.45m. The full candidate file provides the valuation range and all four role metrics. Wide ranges or disagreement between fit and activity should prompt closer video and contextual review.
+
+What the evidence supports
+
+The contribution is a reproducible decision-support workflow for a specified role and spending scenario. It retrieves stylistically relevant options, forecasts a transparent activity proxy and exposes price discrepancies. Strong previous activity remains a competitive ranking baseline. The evidence supports informed shortlisting and further scouting, with no established incremental ranking benefit from ridge over that baseline.
+
+Future performance is observed at each player's actual club, not at the hypothetical recruiting club. The experiment cannot show how signing these players would affect AGF or help it win against wealthier teams. Shared candidate pools test ranking differences, not whether style filtering causes successful signings. Wages, availability, contract terms, injuries, off-ball behaviour, league strength and the 900-minute selection threshold limit interpretation.
+
+References and reproducibility
+
+[1] Pete Owen, pannadata. https://github.com/peteowen1/pannadata
+
+[2] dcaribou, transfermarkt-datasets. https://github.com/dcaribou/transfermarkt-datasets
+
+[3] DTU 02807, Week 6 slides: k-means and Davies-Bouldin evaluation.
+
+[4] DTU 02807, Week 4 slides: MinHash and cosine LSH banding.
+
+[5] scikit-learn, Ridge. https://scikit-learn.org/stable/modules/generated/sklearn.linear_model.Ridge.html
+
+Appendix: club_recruitment_appendix.ipynb. Code: analysis/club_recruitment.py. Protocol: club_recruitment_protocol.json. Compact inputs, provenance hashes, tests and saved outputs are included. Run the notebook from the project folder. Complete author names and actual contribution statements before submission.

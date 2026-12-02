@@ -1,0 +1,29 @@
+# raw downloads and large intermediates stay out of Git
+data/pannadata/raw/
+data/pannadata/stage/
+archive/old_wyscout/data/wyscout/
+archive/old_wyscout/data/impect/
+data/transfermarkt/
+archive/old_wyscout/data/processed/context/
+*.part
+results/moneyball_players.csv
+results/minhash.pkl
+
+# Local caches, notebook checkpoints and temporary previews
+__pycache__/
+*.py[cod]
+.DS_Store
+.ipynb_checkpoints/
+.pytest_cache/
+.venv/
+tmp/
+
+# External download kits and generated delivery archives
+data/downloads/
+archive/bundles/
+submission/*.zip
+submission/football_scouting/
+*.zip
+*.ZIP
+archive/unpacked_bundles/events/
+archive/unpacked_bundles/transfermarkt_download_kit/targets/

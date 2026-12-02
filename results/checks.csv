@@ -1,0 +1,30 @@
+check,passed
+one row per player and season,True
+"value dated on or before the decision, at most 365 days old",True
+"next value is a new valuation, dated after the decision and at most 1 year + 1 day later",True
+growth exists only when both values exist,True
+"window 2016: pool within age/price/position rules, 10 references, no overlap",True
+"window 2017: pool within age/price/position rules, 10 references, no overlap",True
+"window 2018: pool within age/price/position rules, 10 references, no overlap",True
+"window 2020: pool within age/price/position rules, 10 references, no overlap",True
+"window 2021: pool within age/price/position rules, 10 references, no overlap",True
+"window 2022: pool within age/price/position rules, 10 references, no overlap",True
+"window 2023: pool within age/price/position rules, 10 references, no overlap",True
+"window 2024: pool within age/price/position rules, 10 references, no overlap",True
+count Jaccard equals Jaccard of the explicitly expanded sets (50 random pairs),True
+"Jaccard lies in [0, 1] and a set is identical to itself",True
+identical sets get identical MinHash signatures (estimate 1),True
+identical signatures always collide in LSH,True
+similarity features unchanged when all outcomes are scrambled,True
+no outcome column among the ridge features,True
+every ridge training outcome was observed by the decision it predicts,True
+window 2018: every strategy picks the same number per price band,True
+window 2020: every strategy picks the same number per price band,True
+window 2021: every strategy picks the same number per price band,True
+window 2022: every strategy picks the same number per price band,True
+window 2023: every strategy picks the same number per price band,True
+AGF shortlist: no AGF players,True
+"AGF shortlist: within age, price and position rules",True
+AGF shortlist: every player was retrieved by LSH,True
+AGF shortlist: from the live window and shows no outcome,True
+protocol.json unchanged during the run,True
