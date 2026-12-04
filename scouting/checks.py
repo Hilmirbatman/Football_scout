@@ -8,7 +8,7 @@ from scouting import data as D
 from scouting import evaluate as E
 from scouting import minhash as M
 
-OUTCOMES = ["value_next", "value_next_date", "growth", "step_up", "regular_next"]
+OUTCOMES = ["value_next", "value_next_date", "growth", "regular_next"]
 
 
 def protocol_hash():
@@ -30,11 +30,24 @@ def data_checks(d, windows):
     lo, hi = D.PROTOCOL["candidate_age"]
     for s in windows:
         pool, ref = D.pool(d, s), D.references(d, s)
-        ok = ((pool.group == "CM").all() and pool.age.between(lo, hi).all() and (pool.value > 0).all()
+        ok = ((pool.group == "CM").all() and D.in_ages(pool.age, lo, hi).all() and (pool.value > 0).all()
               and (pool.value <= D.PROTOCOL["candidate_value_cap_eur"]).all()
               and not pool.player_id.isin(ref.player_id).any()
               and len(ref) == 10 and (ref.value > D.PROTOCOL["candidate_value_cap_eur"]).all())
         out.append((f"window {s}: pool within age/price/position rules, 10 references, no overlap", ok))
+    return out
+
+
+def placebo_checks(d, C, mh, lsh, windows):
+    """No candidate is compared with himself among the placebo players (recomputed by an explicit loop)."""
+    out = []
+    for s in windows:
+        f, _ = E.window_features(d, C, s, mh, lsh)
+        pool, plc = D.pool(d, s), D.placebo(d, s)
+        ip, ic = d.index.get_indexer(pool.index), d.index.get_indexer(plc.index)
+        J = M.jaccard(C[ip], C[ic])
+        slow = [max(J[i, j] for j in range(len(ic)) if plc.player_id.iloc[j] != pool.player_id.iloc[i]) for i in range(len(ip))]
+        out.append((f"window {s}: placebo similarity never compares a candidate with himself", np.allclose(f.placebo_max, slow)))
     return out
 
 
@@ -85,12 +98,19 @@ def backtest_checks(P, seasons):
     return out
 
 
+def age_checks(d):
+    lo, hi = D.PROTOCOL["candidate_age"]
+    a = pd.Series([lo - 0.01, lo, hi + 0.99, hi + 1])
+    return [("age rule counts completed years: 25.99 is in, 26.0 and 20.99 are out",
+             list(D.in_ages(a, lo, hi)) == [False, True, True, False])]
+
+
 def shortlist_checks(L, short, season):
     lo, hi = D.PROTOCOL["candidate_age"]
     return [
         ("AGF shortlist: no AGF players", (L.team_name != "AGF").all()),
         ("AGF shortlist: within age, price and position rules",
-         L.age.between(lo, hi).all() and (L.value <= D.PROTOCOL["candidate_value_cap_eur"]).all() and (L.group == "CM").all()),
+         D.in_ages(L.age, lo, hi).all() and (L.value <= D.PROTOCOL["candidate_value_cap_eur"]).all() and (L.group == "CM").all()),
         ("AGF shortlist: every player was retrieved by LSH", np.isfinite(L.star_lsh).all()),
         ("AGF shortlist: from the live window and shows no outcome",
          (L.season_start == season).all() and not any(c in short.columns for c in OUTCOMES)),

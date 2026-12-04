@@ -36,12 +36,16 @@ def window_features(d, C, season, mh, lsh, ref_ages=None, cap=None, ages=None):
     out["star_lsh"] = J_lsh.max(1)                                  # -inf: not retrieved for any reference
     out["nearest_ref"] = ref.player_name.values[J.argmax(1)]
     out["nearest_ref_row"] = ir[J.argmax(1)]
-    out["placebo_max"] = M.jaccard(C[ip], C[ic]).max(1)
+    Jp = M.jaccard(C[ip], C[ic])
+    self_pair = pool.player_id.values[:, None] == plc.player_id.values[None, :]
+    Jp[self_pair] = -np.inf                                         # a candidate is never compared with himself
+    out["placebo_max"] = Jp.max(1)
     # recall of each reference's exact top-10 candidates among the LSH-retrieved ones
     top10 = np.argsort(-J, 0)[:10]
     recall = np.mean([hit[top10[:, r], r].mean() for r in range(J.shape[1])])
     checked = hit.mean()
-    return out, {"season": season, "pool": len(pool), "lsh_recall_top10": recall, "share_checked": checked}
+    return out, {"season": season, "pool": len(pool), "lsh_recall_top10": recall, "share_checked": checked,
+                 "placebo_self_pairs_removed": int(self_pair.sum())}
 
 
 def choose_lsh(d, C, mh, season, grid):
@@ -95,7 +99,7 @@ def _ridge(stats, with_sim):
 
 def ridge_predictions(A, stats):
     """Rolling: each evaluation window is predicted by models trained only on earlier windows (outcome known by then)."""
-    out = []
+    out, done = [], {}
     for s in sorted(A.season_start.unique()):
         train = A[(A.season_start < s) & A.growth.notna() & A.age.notna()]
         test = A[A.season_start == s].copy()
@@ -105,8 +109,11 @@ def ridge_predictions(A, stats):
             model, cols = _ridge(stats, flag)
             model.fit(train[cols], train.growth)
             test[name] = model.predict(test[cols])
-            last = train[train.season_start == train.season_start.max()]
-            test[name + "_err90"] = np.quantile(np.abs(model.predict(last[cols]) - last.growth), 0.9)
+            # error range: 90th percentile of absolute errors on the previous window, predicted out of sample
+            prev = done.get(train.season_start.max())
+            err = None if prev is None else (prev[name] - prev.growth).abs().dropna()
+            test[name + "_err90"] = np.quantile(err, 0.9) if err is not None and len(err) else np.nan
+        done[s] = test
         out.append(test)
     return pd.concat(out)
 
@@ -161,8 +168,13 @@ def backtest(R, seasons, strategies=None, bands=None):
         w = R[R.season_start == s].copy()
         band, q = band_quota(w, bands=bands)
         w["band"] = band
+        # scenarios (not bounds): missing outcomes set to the window's 10th / 90th percentile
         lo, hi = np.nanpercentile(w.growth, [10, 90])
-        w["growth_low"], w["growth_high"] = w.growth.fillna(lo), w.growth.fillna(hi)
+        w["growth_p10"], w["growth_p90"] = w.growth.fillna(lo), w.growth.fillna(hi)
+        # true bounds for a yes/no outcome: did the value increase? missing = no (low) or yes (high)
+        known = w.value_next.notna()
+        w["increase"] = np.where(known, (w.value_next > w.value).astype(float), np.nan)
+        w["increase_low"], w["increase_high"] = w.increase.fillna(0.0), w.increase.fillna(1.0)
         for name, score in strategies.items():
             w["_s"] = score(w)
             chosen = [w[w.band == b].nlargest(k, "_s") for b, k in q.items() if k > 0]
@@ -175,35 +187,47 @@ def backtest(R, seasons, strategies=None, bands=None):
 
 
 def summarise(P, reps=2000, seed=41):
+    """Strategy results. The interval for 'difference to random' resamples PLAYERS (all their seasons together) and
+    recomputes the strategy and the random baseline on the same draw, so repeated players and shared uncertainty count."""
     rng = np.random.default_rng(seed)
+    ids, uniq = pd.factorize(P.player_id)
+    P = P.assign(_id=ids)
+    B = rng.multinomial(len(uniq), np.full(len(uniq), 1 / len(uniq)), size=reps).astype(float)   # reps x players
+    seasons = sorted(P.season_start.unique())
+
+    def wmean(x, ww):
+        ok = x.notna()
+        return np.average(x[ok], weights=ww[ok]) if ok.any() else np.nan
+
+    def window_means(g):
+        """Mean over windows of each window's weighted mean observed growth: point value and bootstrap replicates."""
+        point, boot = [], []
+        for s in seasons:
+            x = g[(g.season_start == s) & g.growth.notna()]
+            point.append(np.average(x.growth, weights=x.weight) if len(x) else np.nan)
+            bw = B[:, x._id.values] * x.weight.values
+            den = bw.sum(1)
+            boot.append(np.divide(bw @ x.growth.values, den, out=np.full(reps, np.nan), where=den > 0))
+        return np.nanmean(point), np.nanmean(np.array(boot), axis=0)
+
+    rnd_point, rnd_boot = window_means(P[P.strategy == "random"])
     rows = []
-    rnd = P[P.strategy == "random"]
     for name, g in P.groupby("strategy", sort=False):
         w = g.weight
         obs = g.growth.notna()
-
-        def wmean(x, ww):
-            ok = x.notna()
-            return np.average(x[ok], weights=ww[ok]) if ok.any() else np.nan
-
         r = {"strategy": name, "picks": round(w.sum()), "mean_price_m": np.average(g.value, weights=w) / 1e6,
              "coverage": np.average(obs, weights=w), "mean_log_growth": wmean(g.growth, w),
-             "bound_low": np.average(g.growth_low, weights=w), "bound_high": np.average(g.growth_high, weights=w),
-             "step_up": wmean(g.step_up, w), "regular_next": wmean(g.regular_next, w),
+             "scenario_p10": np.average(g.growth_p10, weights=w), "scenario_p90": np.average(g.growth_p90, weights=w),
+             "increase_rate": wmean(g.increase, w),
+             "increase_low": np.average(g.increase_low, weights=w), "increase_high": np.average(g.increase_high, weights=w),
+             "regular_next": wmean(g.regular_next, w),
              "eur_gain_per_eur": (np.average((g.value_next - g.value)[obs], weights=w[obs]) /
                                   np.average(g.value[obs], weights=w[obs]))}
-        if name != "random":                           # difference to random, bootstrapping the picks within windows
-            base = rnd.groupby("season_start").apply(lambda x: wmean(x.growth, x.weight))
-            diffs = []
-            per = {s: x for s, x in g.groupby("season_start")}
-            for _ in range(reps):
-                vals = []
-                for s, x in per.items():
-                    xs = x.iloc[rng.integers(0, len(x), len(x))]
-                    vals.append(xs.growth.mean() - base[s])
-                diffs.append(np.nanmean(vals))
-            r["diff_vs_random"] = np.nanmean([x.growth.mean() - base[s] for s, x in per.items()])
-            r["diff_low"], r["diff_high"] = np.percentile(diffs, [2.5, 97.5])
+        if name != "random":
+            point, boot = window_means(g)
+            diffs = boot - rnd_boot
+            r["diff_vs_random"] = point - rnd_point
+            r["diff_low"], r["diff_high"] = np.nanpercentile(diffs, [2.5, 97.5])
         rows.append(r)
     return pd.DataFrame(rows)
 

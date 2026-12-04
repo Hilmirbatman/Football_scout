@@ -1,7 +1,7 @@
 """Load the data and build one row per player and decision window, with value, outcome and pool flags.
 
 Everything attached to a window uses only information available at its decision date (1 July after the season),
-except the outcome columns (value_next, value_next_date, growth, step_up, regular_next), used only for evaluation.
+except the outcome columns (value_next, value_next_date, growth, regular_next), used only for evaluation.
 """
 import hashlib
 import json
@@ -59,7 +59,7 @@ def build_windows(p, v):
     d.loc[d.value <= 0, "value"] = np.nan
     d["growth"] = np.log(d.value_next) - np.log(d.value)
 
-    # observed squad value of each club-season (sum over its profiled players), for "moves to a bigger club"
+    # observed squad value of each club-season (sum over its profiled players), used only as a control in 5.1
     squad = d.groupby(["team_id", "season_start"]).value.sum(min_count=1)
     d["squad_value"] = squad.reindex(list(zip(d.team_id, d.season_start))).values
     nxt = d.set_index(["player_id", "season_start"])
@@ -67,9 +67,6 @@ def build_windows(p, v):
     has_next_season = (d.season_start + 1).isin(d.season_start.unique())   # 2019 is not in the data
     seen = set(nxt.index)
     d["regular_next"] = np.where(has_next_season, [float(k in seen) for k in key], np.nan)
-    sq_next = nxt.squad_value.reindex(key).values
-    d["step_up"] = np.where(~np.isnan(sq_next) & d.squad_value.notna().values,
-                            (sq_next >= 1.5 * d.squad_value.values).astype(float), np.nan)
     d["log_value"] = np.log(d.value)
     d["log_minutes"] = np.log(d.event_minutes)
     d["age2"] = d.age ** 2
@@ -86,12 +83,17 @@ def current_output(d):
     return out
 
 
+def in_ages(age, lo, hi):
+    """Ages lo..hi in completed years: a player who is 25.9 at the decision date is 25, so the test is lo <= age < hi + 1."""
+    return (age >= lo) & (age < hi + 1)
+
+
 def references(d, season, n=PROTOCOL["references_per_window"], ages=None):
     """The n most valuable central midfielders at the decision date: the individual reference players.
     Any age by default (the protocol); `ages=(lo, hi)` restricts them, e.g. to established players for a robustness check."""
     cm = d[(d.season_start == season) & (d.group == "CM") & d.value.notna()]
     if ages is not None:
-        cm = cm[cm.age.between(*ages)]
+        cm = cm[in_ages(cm.age, *ages)]
     return cm.nlargest(n, "value")
 
 
@@ -107,7 +109,7 @@ def pool(d, season, cap=None, ages=None):
     lo, hi = ages or PROTOCOL["candidate_age"]
     cap = cap or PROTOCOL["candidate_value_cap_eur"]
     ref = set(references(d, season).player_id)
-    m = ((d.season_start == season) & (d.group == "CM") & d.age.between(lo, hi) & (d.value > 0)
+    m = ((d.season_start == season) & (d.group == "CM") & in_ages(d.age, lo, hi) & (d.value > 0)
          & (d.value <= cap) & ~d.player_id.isin(ref))
     return d[m]
 

@@ -5,7 +5,7 @@ midfielders who play like the most valuable midfielders, and does that resemblan
 value later grows?
 
 **Read this:** [`final_project.ipynb`](final_project.ipynb) — the whole project, top to bottom, with all results.
-Section 7 lists what each result led us to change or try next (robustness checks and one exploratory idea).
+Sections 1–6 follow the report (section 6 = report appendix A.1); 7–10 add longer horizons, the AGF example and the automated checks.
 
 ## Methods
 
@@ -28,9 +28,8 @@ scouting/
   evaluate.py         similarity features, regression, ridge challenger, backtest
   checks.py           automated checks run at the end of the notebook
 data/                 compact inputs + MANIFEST.json with sources and SHA-256 fingerprints
-results/              tables and figures written by the notebook
+results/              tables and figures written by the notebook (figures/data_pipeline.png is the report's data figure, drawn separately)
 requirements.txt
-archive/              the earlier version of the project, for the record (not used by the notebook)
 ```
 
 ## Run

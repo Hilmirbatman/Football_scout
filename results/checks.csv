@@ -23,6 +23,15 @@ window 2020: every strategy picks the same number per price band,True
 window 2021: every strategy picks the same number per price band,True
 window 2022: every strategy picks the same number per price band,True
 window 2023: every strategy picks the same number per price band,True
+window 2016: placebo similarity never compares a candidate with himself,True
+window 2017: placebo similarity never compares a candidate with himself,True
+window 2018: placebo similarity never compares a candidate with himself,True
+window 2020: placebo similarity never compares a candidate with himself,True
+window 2021: placebo similarity never compares a candidate with himself,True
+window 2022: placebo similarity never compares a candidate with himself,True
+window 2023: placebo similarity never compares a candidate with himself,True
+window 2024: placebo similarity never compares a candidate with himself,True
+"age rule counts completed years: 25.99 is in, 26.0 and 20.99 are out",True
 AGF shortlist: no AGF players,True
 "AGF shortlist: within age, price and position rules",True
 AGF shortlist: every player was retrieved by LSH,True
