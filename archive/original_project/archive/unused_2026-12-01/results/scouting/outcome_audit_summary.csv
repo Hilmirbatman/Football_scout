@@ -1,5 +1,0 @@
-strategy,lookup,n,observed,median_growth
-pool,legacy_next,11517,7213,0.19999999999999996
-pool,direct_next,11517,10920,0.0
-star_like,legacy_next,480,347,0.25
-star_like,direct_next,480,472,0.125
